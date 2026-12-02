@@ -7,6 +7,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Lets a run be started by hand, for when a push does not start one.
+  workflow_dispatch:
   # Weekly, so a PSPG release that breaks the contract test is caught even
   # when nothing here changes.
   schedule:
