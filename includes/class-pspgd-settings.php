@@ -127,7 +127,7 @@ final class PSPGD_Settings {
 	 * @return string[]
 	 */
 	public static function known_styles(): array {
-		return array( 'classic', 'modern', 'bold' );
+		return array( 'classic', 'modern', 'bold', 'editorial' );
 	}
 
 	/** Visual style used by the donation form and campaign pages. */
