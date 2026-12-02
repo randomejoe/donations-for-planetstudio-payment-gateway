@@ -700,6 +700,7 @@ it_run(
 				'pspgd_payment_image_url'        => 'https://example.org/cards.png',
 				'pspgd_client_ip_source'         => 'cloudflare',
 				'pspgd_turnstile'                => '1',
+				'pspgd_form_style'               => 'bold',
 				'pspgd_languages'                => array( 'hy', 'en' ),
 				'pspgd_colors'                   => array( 'primary' => '#112233', 'accent' => '#abc', 'text' => '#000000' ),
 				'pspgd_font_family'              => 'Georgia, serif',
