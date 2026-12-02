@@ -147,9 +147,9 @@ final class PSPGD_Admin_Form_Settings {
 						<td>
 							<?php
 							$form_styles   = array(
-								'classic' => __( 'Classic', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
-								'modern' => __( 'Modern Soft Card', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
-								'bold' => __( 'Bold Campaign', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
+								'classic'   => __( 'Classic', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
+								'modern'    => __( 'Modern Soft Card', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
+								'bold'      => __( 'Bold Campaign', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
 								'editorial' => __( 'Minimal Editorial', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
 							);
 							$current_style = PSPGD_Settings::form_style();
