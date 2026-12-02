@@ -41,11 +41,91 @@ function wp_get_attachment_image_url( int $id, string $size = 'thumbnail' ) {
 	return $id > 0 ? 'https://example.org/wp-content/uploads/logo-' . $id . '.png' : false;
 }
 
+if ( ! defined( 'PSPGD_URL' ) ) {
+	define( 'PSPGD_URL', 'https://example.org/wp-content/plugins/pspgd/' );
+}
+if ( ! defined( 'PSPGD_VERSION' ) ) {
+	define( 'PSPGD_VERSION', '1.0.3' );
+}
+function shortcode_atts( array $pairs, array $atts, string $shortcode = '' ): array {
+	$out = array();
+	foreach ( $pairs as $name => $default ) {
+		$out[ $name ] = array_key_exists( $name, $atts ) ? $atts[ $name ] : $default;
+	}
+	return $out;
+}
+function get_privacy_policy_url(): string {
+	return 'https://example.org/privacy-policy';
+}
+function wp_script_is( string $handle, string $list = 'enqueued' ): bool {
+	return true;
+}
+function wp_register_style( string $handle, string $src, array $deps = array(), $ver = false ): void {}
+function wp_register_script( string $handle, string $src, array $deps = array(), $ver = false, bool $in_footer = false ): void {}
+function wp_enqueue_style( string $handle ): void {}
+function wp_enqueue_script( string $handle, string $src = '', array $deps = array(), $ver = false, bool $in_footer = false ): void {}
+function wp_add_inline_style( string $handle, string $data ): void {}
+function wp_localize_script( string $handle, string $object_name, array $l10n ): void {}
+function rest_url( string $path = '' ): string {
+	return 'https://example.org/wp-json/' . ltrim( $path, '/' );
+}
+function admin_url( string $path = '' ): string {
+	return 'https://example.org/wp-admin/' . ltrim( $path, '/' );
+}
+function wp_referer_field( bool $echo = true ): string {
+	$field = '<input type="hidden" name="_wp_http_referer" value="/donate">';
+	if ( $echo ) {
+		echo $field;
+	}
+	return $field;
+}
+function esc_html_e( string $text, string $domain = '' ): void {
+	echo esc_html( $text );
+}
+function esc_attr_e( string $text, string $domain = '' ): void {
+	echo esc_attr( $text );
+}
+function checked( $checked, $current = true, bool $echo = true ): string {
+	$result = ( (string) $checked === (string) $current ) ? ' checked="checked"' : '';
+	if ( $echo ) {
+		echo $result;
+	}
+	return $result;
+}
+function get_the_title( int $post = 0 ): string {
+	return 'Example Campaign';
+}
+function is_singular( string $post_type = '' ): bool {
+	return 'pspgd_campaign' === $post_type && ! empty( $GLOBALS['test_in_campaign'] );
+}
+function in_the_loop(): bool {
+	return ! empty( $GLOBALS['test_in_campaign'] );
+}
+function is_main_query(): bool {
+	return ! empty( $GLOBALS['test_in_campaign'] );
+}
+function get_the_ID(): int {
+	return (int) ( $GLOBALS['test_campaign_id'] ?? 0 );
+}
+function has_post_thumbnail( int $post_id = 0 ): bool {
+	return false;
+}
+function do_shortcode( string $content ): string {
+	if ( preg_match( '/\[pspgd_donation_form(?:\s+campaign_id="(\d+)")?\]/', $content, $match ) ) {
+		return PSPGD_Form::render_shortcode( array( 'campaign_id' => isset( $match[1] ) ? (int) $match[1] : 0 ) );
+	}
+	return $content;
+}
+
+global $wpdb;
+$wpdb = new PSPGD_Test_WPDB();
+
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-repository.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-pspg.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-payments.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-exchange-rates.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-i18n.php';
+require_once dirname( __DIR__ ) . '/includes/class-pspgd-security.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-campaigns.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-subscriptions.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-emails.php';
@@ -221,6 +301,42 @@ run_tests(
 
 			assert_contains( '--pspgd-font:"Open Sans", Arial, sans-serif;', $css, 'Quotes are how CSS names a font with a space in it.' );
 			assert_not_contains( '&quot;', $css, 'An HTML entity in a stylesheet is invalid CSS: the inputs and buttons lost their font.' );
+		},
+
+		'the form and campaign pages honour the selected form style and shortcode override' => static function (): void {
+			customisation_fresh_install();
+
+			assert_same( array( 'classic', 'editorial' ), PSPGD_Settings::known_styles(), 'Known styles include classic and editorial.' );
+			assert_same( 'classic', PSPGD_Settings::form_style(), 'Default form style is classic.' );
+
+			$classic_html = PSPGD_Form::render_shortcode();
+			assert_contains( 'class="pspgd-donation-form"', $classic_html, 'Classic form renders base class.' );
+			assert_not_contains( 'pspgd-donation-form--editorial', $classic_html, 'Classic form omits editorial modifier.' );
+
+			$editorial_override = PSPGD_Form::render_shortcode( array( 'style' => 'editorial' ) );
+			assert_contains( 'class="pspgd-donation-form pspgd-donation-form--editorial"', $editorial_override, 'Shortcode style="editorial" adds the editorial modifier.' );
+
+			$invalid_override = PSPGD_Form::render_shortcode( array( 'style' => 'not-a-style' ) );
+			assert_not_contains( 'pspgd-donation-form--editorial', $invalid_override, 'Invalid shortcode style falls back to the stored setting (classic).' );
+
+			customisation_fresh_install( array( 'pspgd_form_style' => 'editorial' ) );
+			assert_same( 'editorial', PSPGD_Settings::form_style(), 'Stored editorial style is returned.' );
+			assert_contains( 'pspgd-donation-form--editorial', PSPGD_Form::render_shortcode( array( 'style' => 'invalid' ) ), 'Invalid shortcode style falls back to the stored editorial setting.' );
+			assert_not_contains( 'pspgd-donation-form--editorial', PSPGD_Form::render_shortcode( array( 'style' => 'classic' ) ), 'Explicit classic shortcode style overrides editorial setting.' );
+
+			test_reset_posts();
+			test_add_campaign( 7 );
+			$GLOBALS['test_in_campaign'] = true;
+			$GLOBALS['test_campaign_id'] = 7;
+			$campaign_editorial = PSPGD_Campaigns::append_campaign_fundraising( '<p>Story</p>' );
+			assert_contains( 'class="pspgd-campaign pspgd-campaign--editorial"', $campaign_editorial, 'Campaign section gets editorial modifier when editorial style is active.' );
+			assert_contains( 'pspgd-donation-form--editorial', $campaign_editorial, 'Embedded campaign form gets editorial modifier when editorial style is active.' );
+
+			customisation_fresh_install( array( 'pspgd_form_style' => 'unexpected' ) );
+			assert_same( 'classic', PSPGD_Settings::form_style(), 'Unknown stored style falls back to classic.' );
+			$campaign_classic = PSPGD_Campaigns::append_campaign_fundraising( '<p>Story</p>' );
+			assert_not_contains( 'pspgd-campaign--editorial', $campaign_classic, 'Campaign section omits editorial modifier when falling back to classic.' );
+			$GLOBALS['test_in_campaign'] = false;
 		},
 
 		'an email with no logo set uses the theme logo, and with none shows the site name' => static function (): void {

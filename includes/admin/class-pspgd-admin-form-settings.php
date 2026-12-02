@@ -143,6 +143,24 @@ final class PSPGD_Admin_Form_Settings {
 				<p><?php esc_html_e( 'Used by the donation form, campaign pages, the payment result screen and every email.', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></p>
 				<table class="form-table" role="presentation">
 					<tr>
+						<th scope="row"><label for="pspgd-form-style"><?php esc_html_e( 'Form style', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></label></th>
+						<td>
+							<?php
+							$styles = array(
+								'classic'   => __( 'Classic', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
+								'editorial' => __( 'Minimal Editorial', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
+							);
+							$current_style = PSPGD_Settings::form_style();
+							?>
+							<select id="pspgd-form-style" name="form_style">
+								<?php foreach ( $styles as $slug => $label ) : ?>
+									<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $current_style, $slug ); ?>><?php echo esc_html( $label ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php esc_html_e( 'Visual layout for the donation form and campaign pages. Uses your chosen colours, font and corner radius.', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></p>
+						</td>
+					</tr>
+					<tr>
 						<th scope="row"><label for="pspgd-color-primary"><?php esc_html_e( 'Main colour', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></label></th>
 						<td><input type="color" id="pspgd-color-primary" name="colors[primary]" value="<?php echo esc_attr( $colors['primary'] ); ?>"> <span class="description"><?php esc_html_e( 'Buttons, selected options, links and the progress bar. White text sits on it, so pick something dark enough.', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></span></td>
 					</tr>
@@ -353,6 +371,8 @@ final class PSPGD_Admin_Form_Settings {
 		$options['pspgd_colors']      = $colors;
 		$options['pspgd_font_family'] = sanitize_text_field( $text( 'font_family' ) );
 		$options['pspgd_radius']      = max( 0, min( 32, absint( $text( 'radius', '6' ) ) ) );
+		$form_style                   = sanitize_key( $text( 'form_style', 'classic' ) );
+		$options['pspgd_form_style']  = in_array( $form_style, PSPGD_Settings::known_styles(), true ) ? $form_style : 'classic';
 
 		// Wording, one column per donor language.
 		$known_labels = array_keys( PSPGD_I18n::english_labels() );

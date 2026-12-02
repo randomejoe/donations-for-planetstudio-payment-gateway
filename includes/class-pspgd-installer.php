@@ -136,6 +136,7 @@ final class PSPGD_Installer {
 			'pspgd_colors',
 			'pspgd_font_family',
 			'pspgd_radius',
+			'pspgd_form_style',
 			'pspgd_client_ip_source',
 			'pspgd_turnstile',
 			'pspgd_exchange_rates',

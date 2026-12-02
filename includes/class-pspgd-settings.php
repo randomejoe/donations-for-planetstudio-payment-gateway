@@ -160,6 +160,22 @@ final class PSPGD_Settings {
 		return max( 0, min( 32, (int) $radius ) );
 	}
 
+	/**
+	 * Visual styles the donation form and campaign page support.
+	 *
+	 * @return string[]
+	 */
+	public static function known_styles(): array {
+		return array( 'classic', 'editorial' );
+	}
+
+	/** Visual style for the donation form and campaign page. */
+	public static function form_style(): string {
+		$style = sanitize_key( (string) get_option( 'pspgd_form_style', 'classic' ) );
+
+		return in_array( $style, self::known_styles(), true ) ? $style : 'classic';
+	}
+
 	/** Font stack used in emails, where the theme's font is not available. */
 	public static function email_font(): string {
 		$font = self::font_family();

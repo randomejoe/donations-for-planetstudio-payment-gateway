@@ -622,11 +622,12 @@ final class PSPGD_Campaigns {
 				? PSPGD_I18n::t( 'campaign_eyebrow_goal', 'Goal reached' )
 				: PSPGD_I18n::t( 'campaign_eyebrow_ended', 'Campaign closed' );
 		}
-		$form_label    = PSPGD_I18n::fill( PSPGD_I18n::t( 'campaign_support', 'Support %s' ), get_the_title( $campaign_id ) );
+		$form_label       = PSPGD_I18n::fill( PSPGD_I18n::t( 'campaign_support', 'Support %s' ), get_the_title( $campaign_id ) );
+		$campaign_classes = 'pspgd-campaign' . ( 'editorial' === PSPGD_Settings::form_style() ? ' pspgd-campaign--editorial' : '' );
 
 		ob_start();
 		?>
-		<section class="pspgd-campaign" aria-label="<?php esc_attr_e( 'Campaign donation progress', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?>">
+		<section class="<?php echo esc_attr( $campaign_classes ); ?>" aria-label="<?php esc_attr_e( 'Campaign donation progress', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?>">
 			<div class="pspgd-campaign__progress" data-pspgd-campaign-currencies="<?php echo esc_attr( (string) wp_json_encode( $switch_data ) ); ?>">
 				<p class="pspgd-campaign__eyebrow"><?php echo esc_html( $deadline_text ); ?></p>
 				<?php if ( $switchable ) : ?>
