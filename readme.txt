@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: planetstudio-payment-gateway
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -22,6 +22,7 @@ This is an independent add-on. It is not made or supported by PlanetStudio.
 * Three steps: amount, details, review. One-time, monthly and weekly giving (each can be switched off).
 * Suggested amounts, minimums and maximums per currency, checked again on the server.
 * Donors pay in the currency they choose. Nothing is converted at payment time.
+* Four looks: Classic, Modern Soft Card, Bold Campaign and Minimal Editorial, each using your colours, font and corner radius.
 * Works behind page caches and CDNs: the security tokens are fetched when the page is on screen, not printed into it.
 * Honeypot, minimum fill time and a per-address throttle stop scripted submissions before any bank order is created. Optional Cloudflare Turnstile check, using the keys you already saved in PSPG.
 * Errors send the donor back to the form, in their own language, with everything they typed still filled in.
@@ -83,11 +84,12 @@ This is an independent add-on. It is not made or supported by PlanetStudio.
 Attributes:
 
 * `campaign_id` -- attach donations to a campaign. Campaign pages add the form themselves, so this is only needed to place a campaign's form somewhere else.
+* `style` -- the look of this form: `classic`, `modern`, `bold` or `editorial`. Defaults to the **Form style** setting.
 * `privacy_policy_url` -- the link beside the consent checkbox. Defaults to the site's privacy policy page.
 
 == Customising ==
 
-**Appearance.** Colours, font and corner radius are set in Form Settings and apply to the form, campaign pages, the payment result screen and every email. The stylesheet reads them as CSS custom properties, so a theme can override them:
+**Appearance.** The form style, colours, font and corner radius are set in Form Settings and apply to the form, campaign pages, the payment result screen and every email. The stylesheet reads them as CSS custom properties, so a theme can override them:
 
 `body .pspgd-donation-form, body .pspgd-campaign { --pspgd-primary: #0a7d4f; --pspgd-radius: 0; }`
 
@@ -182,6 +184,10 @@ Yes, activated on one site or for the whole network. Each site has its own donat
 7. Form settings: bank, currencies, test mode and recurring giving.
 
 == Changelog ==
+
+= 1.1.0 =
+* Three new looks for the donation form and campaign pages: Modern Soft Card, Bold Campaign and Minimal Editorial. Choose one under **Donations > Form Settings > Appearance**. Classic stays the default, so updating changes nothing until you pick another.
+* A new `style` shortcode attribute sets the look of a single form.
 
 = 1.0.3 =
 * Renamed to Joedavtian Donations for PlanetStudio Payment Gateway, with the slug and text domain `joedavtian-donations-for-planetstudio-payment-gateway`, for the WordPress.org directory. Coming from an earlier zip, which used the folder `donations-for-planetstudio-payment-gateway`: install this one, deactivate and delete the old one (leave **Delete all donation data when the plugin is deleted** unticked), then activate this one. Settings and donations carry over.

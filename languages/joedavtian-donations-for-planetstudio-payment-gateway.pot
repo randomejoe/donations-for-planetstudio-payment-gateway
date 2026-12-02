@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Joedavtian Donations for PlanetStudio Payment Gateway\n"
-"POT-Creation-Date: 2026-10-27 08:52+0000\n"
+"POT-Creation-Date: 2026-12-02 18:36+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -11,75 +11,111 @@ msgstr ""
 "X-Domain: joedavtian-donations-for-planetstudio-payment-gateway\n"
 
 #: includes/admin/class-pspgd-admin-donations.php:423
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:423
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:423
 msgid "%1$s failed · %2$s abandoned"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:389
 #: includes/admin/class-pspgd-admin-donations.php:398
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:389
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:398
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:389
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:398
 msgid "%s donation"
 msgid_plural "%s donations"
 msgstr[0] ""
 msgstr[1] ""
 
 #: includes/admin/class-pspgd-admin-donations.php:413
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:413
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:413
 msgid "%s per month"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:52
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:52
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:52
 msgid "%s unfinished payment attempt is hidden."
 msgid_plural "%s unfinished payment attempts are hidden."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/public/class-pspgd-form.php:587
+#: includes/public/class-pspgd-form.php:594
+#: wporg-svn/tags/1.0.3/includes/public/class-pspgd-form.php:587
+#: wporg-svn/trunk/includes/public/class-pspgd-form.php:587
 msgid "(Shown to staff only: the gateway said \"%s\".)"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:140
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:140
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:140
 msgid "(all currencies)"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:46
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:46
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:46
 msgid "-- Choose a bank --"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:161
+#: includes/admin/class-pspgd-admin-form-settings.php:181
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:161
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:161
 msgid "A CSS font-family, e.g. \"Inter, sans-serif\". Leave blank to use the theme's font. The font itself must already be loaded by the theme."
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:57
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:57
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:57
 msgid "A donation has been received."
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:150
+#: includes/admin/class-pspgd-admin-form-settings.php:170
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:150
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:150
 msgid "Accent colour"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:156
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:156
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:156
 msgid "Accepting donations"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:90
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:90
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:90
 msgid "Actions"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:403
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:403
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:403
 msgid "Active supporters"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:96
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:96
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:96
 msgid "Add New Campaign"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:34
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:34
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:34
 msgid "Add the form to any page with the %s shortcode. Campaign pages show it automatically."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:89
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:89
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:89
 msgid "Alerts"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:40
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:40
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:40
 msgid "All recurring donation subscriptions and their saved-card (binding) status."
 msgstr ""
 
@@ -89,49 +125,87 @@ msgstr ""
 #: includes/class-pspgd-notifications.php:119
 #: includes/class-pspgd-privacy.php:76
 #: includes/class-pspgd-privacy.php:91
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:317
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:46
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:81
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:119
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:76
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:91
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:317
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:46
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:81
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:119
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:76
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:91
 msgid "Amount"
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:81
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:81
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:81
 msgid "Amount the bank reported"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:323
 #: includes/admin/class-pspgd-admin-donations.php:45
 #: includes/class-pspgd-notifications.php:124
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:323
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:45
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:124
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:323
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:45
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:124
 msgid "Anonymous"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:230
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:230
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:230
 msgid "Any campaign"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:211
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:211
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:211
 msgid "Any currency"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:220
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:220
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:220
 msgid "Any language"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:193
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:193
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:193
 msgid "Any status"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:202
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:202
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:202
 msgid "Any type"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:142
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:142
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:142
 msgid "Appearance"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:268
+#: includes/admin/class-pspgd-admin-form-settings.php:288
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:268
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:268
 msgid "Ask donors to pass a Turnstile check before donating"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:50
 #: includes/admin/class-pspgd-admin-form-settings.php:42
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:50
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:42
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:50
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:42
 msgid "Bank"
 msgstr ""
 
@@ -139,22 +213,42 @@ msgstr ""
 #: includes/admin/class-pspgd-admin-donations.php:51
 #: includes/class-pspgd-notifications.php:125
 #: includes/class-pspgd-privacy.php:79
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:325
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:51
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:125
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:79
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:325
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:51
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:125
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:79
 msgid "Bank reference"
 msgstr ""
 
-#: includes/class-pspgd-campaigns.php:660
+#: includes/class-pspgd-campaigns.php:662
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:660
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:660
 msgid "Be the first to support this campaign."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:85
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:85
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:85
 msgid "Binding"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:147
+#: includes/admin/class-pspgd-admin-form-settings.php:152
+msgid "Bold Campaign"
+msgstr ""
+
+#: includes/admin/class-pspgd-admin-form-settings.php:167
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:147
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:147
 msgid "Buttons, selected options, links and the progress bar. White text sits on it, so pick something dark enough."
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:145
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:145
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:145
 msgid "By currency"
 msgstr ""
 
@@ -164,382 +258,610 @@ msgstr ""
 #: includes/admin/class-pspgd-admin-recurring.php:83
 #: includes/class-pspgd-campaigns.php:95
 #: includes/class-pspgd-notifications.php:123
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:228
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:324
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:48
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:83
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:95
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:123
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:228
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:324
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:48
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:83
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:95
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:123
 msgid "Campaign"
 msgstr ""
 
-#: includes/class-pspgd-campaigns.php:629
+#: includes/class-pspgd-campaigns.php:631
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:629
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:629
 msgid "Campaign donation progress"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:158
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:158
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:158
 msgid "Campaign donation receipt"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:78
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:78
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:78
 msgid "Campaign goal currency"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:279
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:279
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:279
 msgid "Campaign receipt body"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:278
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:278
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:278
 msgid "Campaign receipt heading"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:277
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:277
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:277
 msgid "Campaign receipt subject"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:111
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:111
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:111
 msgid "Campaign status"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:94
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:94
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:94
 msgid "Campaigns"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:136
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:136
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:136
 msgid "Cancel"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:292
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:292
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:292
 msgid "Cancel link label"
 msgstr ""
 
 #: includes/class-pspgd-subscriptions.php:42
 #: includes/class-pspgd-subscriptions.php:43
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-subscriptions.php:42
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-subscriptions.php:43
+#: wporg-svn/trunk/includes/class-pspgd-subscriptions.php:42
+#: wporg-svn/trunk/includes/class-pspgd-subscriptions.php:43
 msgid "Cancel recurring donation"
 msgstr ""
 
 #: includes/class-pspgd-subscriptions.php:42
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-subscriptions.php:42
+#: wporg-svn/trunk/includes/class-pspgd-subscriptions.php:42
 msgid "Cancel recurring donation?"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:132
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:132
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:132
 msgid "Cancel this recurring donation?"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:127
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:127
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:127
 msgid "Check payment URL"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin.php:56
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:56
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:56
 msgid "Choose the bank that takes donations under Donations > Form Settings. Until then the form refuses donations."
 msgstr ""
 
+#: includes/admin/class-pspgd-admin-form-settings.php:150
+msgid "Classic"
+msgstr ""
+
 #: includes/admin/class-pspgd-admin-donations.php:251
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:251
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:251
 msgid "Clear"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:238
+#: includes/admin/class-pspgd-admin-form-settings.php:258
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:238
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:238
 msgid "Cloudflare (CF-Connecting-IP header)"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:266
+#: includes/admin/class-pspgd-admin-form-settings.php:286
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:266
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:266
 msgid "Cloudflare Turnstile"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:137
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:137
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:137
 msgid "Collected"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:91
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:91
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:91
 msgid "Combine currencies with daily exchange rates"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:171
+#: includes/admin/class-pspgd-admin-form-settings.php:191
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:171
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:171
 msgid "Comma-separated amounts shown as buttons for each currency. The second one is pre-selected."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:419
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:419
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:419
 msgid "Completed payments"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:165
+#: includes/admin/class-pspgd-admin-form-settings.php:185
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:165
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:165
 msgid "Corner radius"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:64
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:64
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:64
 msgid "Could not cancel the subscription at the gateway. See the event log for details."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:314
 #: includes/admin/class-pspgd-admin-donations.php:53
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:314
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:53
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:314
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:53
 msgid "Created"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:111
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:111
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:111
 msgid "Created while test mode was on. Its saved card is simulated, so it is never charged automatically."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:59
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:59
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:59
 msgid "Currencies offered"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:209
 #: includes/admin/class-pspgd-admin-donations.php:318
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:209
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:318
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:209
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:318
 msgid "Currency"
 msgstr ""
 
 #: includes/class-pspgd-privacy.php:75
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:75
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:75
 msgid "Date"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:120
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:120
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:120
 msgid "Default: %s"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:207
+#: includes/admin/class-pspgd-admin-form-settings.php:227
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:207
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:207
 msgid "Delete all donation data when the plugin is deleted"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:104
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:104
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:104
 msgid "Details"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:237
+#: includes/admin/class-pspgd-admin-form-settings.php:257
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:237
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:237
 msgid "Direct connection (REMOTE_ADDR)"
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:118
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:118
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:118
 msgid "Donation"
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:91
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:91
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:91
 msgid "Donation #%d needs review: the bank reported a different amount"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:32
 #: includes/admin/class-pspgd-admin.php:92
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:32
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:92
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:32
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:92
 msgid "Donation Form Settings"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:313
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:313
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:313
 msgid "Donation ID"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin.php:76
 #: includes/admin/class-pspgd-admin.php:77
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:76
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:77
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:76
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:77
 msgid "Donation Log"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:101
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:101
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:101
 msgid "Donation frequency"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:157
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:157
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:157
 msgid "Donation receipt"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:276
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:276
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:276
 msgid "Donation receipt body"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:275
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:275
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:275
 msgid "Donation receipt heading"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:274
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:274
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:274
 msgid "Donation receipt subject"
 msgstr ""
 
-#: includes/public/class-pspgd-form.php:219
+#: includes/public/class-pspgd-form.php:226
+#: wporg-svn/tags/1.0.3/includes/public/class-pspgd-form.php:219
+#: wporg-svn/trunk/includes/public/class-pspgd-form.php:219
 msgid "Donation steps"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin.php:67
 #: includes/class-pspgd-privacy.php:72
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:67
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:72
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:67
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:72
 msgid "Donations"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:187
+#: includes/admin/class-pspgd-admin-form-settings.php:207
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:187
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:187
 msgid "Donations above these amounts are rejected before payment is sent to the gateway."
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:179
+#: includes/admin/class-pspgd-admin-form-settings.php:199
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:179
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:179
 msgid "Donations below these amounts are rejected before payment is sent to the gateway. A donation costs the same in card fees whatever its size, so a very small one costs money to accept -- and a very small one is also what somebody testing a stolen card number sends."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:43
 #: includes/admin/class-pspgd-admin-recurring.php:79
 #: includes/class-pspgd-notifications.php:120
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:43
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:79
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:120
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:43
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:79
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:120
 msgid "Donor"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:132
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:132
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:132
 msgid "Donor languages"
 msgstr ""
 
 #: includes/class-pspgd-privacy.php:57
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:57
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:57
 msgid "Donor record"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:64
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:64
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:64
 msgid "Each donation is charged in the currency the donor picks, so the bank must be set up to accept every currency ticked here. With only one ticked, the currency selector is hidden."
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:97
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:97
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:97
 msgid "Edit Campaign"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:29
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:29
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:29
 msgid "Edit the outgoing donation and recurring payment emails here. Leave any field blank to fall back to the built-in wording. Each email is built from the subject, heading and body below, plus a details table of the donation itself, which is added automatically."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:321
 #: includes/class-pspgd-notifications.php:121
 #: includes/class-pspgd-privacy.php:62
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:321
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:121
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:62
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:321
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:121
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:62
 msgid "Email"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:23
 #: includes/admin/class-pspgd-admin.php:100
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:23
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:100
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:23
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:100
 msgid "Email Templates"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:25
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:25
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:25
 msgid "Email templates saved."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin.php:101
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:101
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:101
 msgid "Emails"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:98
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:98
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:98
 msgid "Enable test mode"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:121
 #: includes/class-pspgd-campaigns.php:155
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:121
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:155
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:121
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:155
 msgid "End date"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:101
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:101
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:101
 msgid "Event"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:95
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:95
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:95
 msgid "Event log"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:194
+#: includes/admin/class-pspgd-admin-form-settings.php:214
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:194
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:194
 msgid "Event log retention"
 msgstr ""
 
 #: includes/class-pspgd-reconciliation.php:62
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-reconciliation.php:62
+#: wporg-svn/trunk/includes/class-pspgd-reconciliation.php:62
 msgid "Every 15 minutes (Joedavtian Donations for PlanetStudio Payment Gateway)"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:55
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:55
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:55
 msgid "Every donation, recurring charge and card release goes through this bank. Its credentials are set in PlanetStudio Payment Gateway. Recurring donations need a bank that supports saved cards."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:89
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:89
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:89
 msgid "Exchange rates"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:267
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:267
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:267
 msgid "Export %s donation to CSV"
 msgid_plural "Export %s donations to CSV"
 msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-pspgd-emails.php:341
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-emails.php:341
+#: wporg-svn/trunk/includes/class-pspgd-emails.php:341
 msgid "Facebook"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:88
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:88
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:88
 msgid "Failures"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:249
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:249
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:249
 msgid "Filter"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:319
 #: includes/class-pspgd-privacy.php:60
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:319
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:60
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:319
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:60
 msgid "First name"
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:111
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:111
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:111
 msgid "First payment of a recurring donation"
 msgstr ""
 
 #: includes/class-pspgd-privacy.php:64
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:64
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:64
 msgid "First seen"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:158
+#: includes/admin/class-pspgd-admin-form-settings.php:178
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:158
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:158
 msgid "Font"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin.php:93
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:93
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:93
 msgid "Form Settings"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:109
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:109
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:109
 msgid "Form options"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:33
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:33
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:33
 msgid "Form settings saved."
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:210
+#: includes/admin/class-pspgd-admin-form-settings.php:146
+msgid "Form style"
+msgstr ""
+
+#: includes/admin/class-pspgd-admin-form-settings.php:230
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:210
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:210
 msgid "Form wording"
 msgstr ""
 
 #: includes/class-pspgd-privacy.php:92
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:92
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:92
 msgid "Frequency"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:238
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:238
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:238
 msgid "From"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:51
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:51
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:51
 msgid "From address"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:47
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:47
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:47
 msgid "From name"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:110
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:110
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:110
 msgid "Fundraising details"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:154
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:154
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:154
 msgid "Goal"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:120
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:120
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:120
 msgid "Goal amount (%s)"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:76
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:76
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:76
 msgid "Held: the bank reported a different amount. Left out of every total. Compare the order with your bank, and refund it in PSPG if it should not stand."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:45
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:45
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:45
 msgid "Hide them"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:42
 #: includes/admin/class-pspgd-admin-recurring.php:78
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:42
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:78
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:42
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:78
 msgid "ID"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:44
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:44
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:44
 msgid "Including unfinished payment attempts: a donor opened the payment page and has not completed it. These are discarded automatically 24 hours after they are started."
 msgstr ""
 
 #: includes/class-pspgd-emails.php:342
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-emails.php:342
+#: wporg-svn/trunk/includes/class-pspgd-emails.php:342
 msgid "Instagram"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:82
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:82
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:82
 msgid "Interval"
 msgstr ""
 
@@ -547,14 +869,26 @@ msgstr ""
 #: includes/admin/class-pspgd-admin.php:66
 #: includes/class-pspgd-privacy.php:27
 #: includes/class-pspgd-privacy.php:38
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:31
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:66
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:27
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:38
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:31
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:66
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:27
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:38
 msgid "Joedavtian Donations for PlanetStudio Payment Gateway"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:198
+#: includes/admin/class-pspgd-admin-form-settings.php:218
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:198
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:198
 msgid "Keep events for"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:213
+#: includes/admin/class-pspgd-admin-form-settings.php:233
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:213
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:213
 msgid "Label"
 msgstr ""
 
@@ -563,507 +897,787 @@ msgstr ""
 #: includes/admin/class-pspgd-admin-donations.php:44
 #: includes/admin/class-pspgd-admin-recurring.php:80
 #: includes/class-pspgd-privacy.php:63
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:218
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:322
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:44
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:80
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:63
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:218
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:322
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:44
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:80
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:63
 msgid "Language"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:87
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:87
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:87
 msgid "Last Payment"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:320
 #: includes/class-pspgd-privacy.php:61
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:320
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:61
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:320
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:61
 msgid "Last name"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:211
+#: includes/admin/class-pspgd-admin-form-settings.php:231
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:211
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:211
 msgid "Leave a field empty to use the built-in wording, shown greyed out. There is one column per donor language."
 msgstr ""
 
-#: includes/public/class-pspgd-form.php:214
+#: includes/public/class-pspgd-form.php:221
+#: wporg-svn/tags/1.0.3/includes/public/class-pspgd-form.php:214
+#: wporg-svn/trunk/includes/public/class-pspgd-form.php:214
 msgid "Leave this field empty"
 msgstr ""
 
 #: includes/class-pspgd-emails.php:343
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-emails.php:343
+#: wporg-svn/trunk/includes/class-pspgd-emails.php:343
 msgid "LinkedIn"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:121
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:121
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:121
 msgid "List supporters on campaign pages (first name and last initial, or \"Anonymous donor\")"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:73
 #: includes/admin/class-pspgd-admin-email-settings.php:78
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:73
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:78
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:73
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:78
 msgid "Logo"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:85
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:85
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:85
 msgid "Logo for dark mode"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:146
+#: includes/admin/class-pspgd-admin-form-settings.php:166
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:146
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:146
 msgid "Main colour"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:186
+#: includes/admin/class-pspgd-admin-form-settings.php:206
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:186
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:186
 msgid "Maximum donation amounts"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:103
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:103
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:103
 msgid "Message"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:178
+#: includes/admin/class-pspgd-admin-form-settings.php:153
+msgid "Minimal Editorial"
+msgstr ""
+
+#: includes/admin/class-pspgd-admin-form-settings.php:198
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:178
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:178
 msgid "Minimum donation amounts"
 msgstr ""
 
+#: includes/admin/class-pspgd-admin-form-settings.php:151
+msgid "Modern Soft Card"
+msgstr ""
+
 #: includes/admin/class-pspgd-admin-form-settings.php:104
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:104
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:104
 msgid "Monthly"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:54
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:54
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:54
 msgid "Must be an address at this site's own domain, or the mail is likely to be rejected or marked as spam."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:246
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:246
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:246
 msgid "Name, email or bank reference"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:85
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:85
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:85
 msgid "New campaign goals are entered in this currency. A campaign keeps the currency it was created with if this is changed later."
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:49
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:49
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:49
 msgid "New donation: %1$s from %2$s"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:112
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:112
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:112
 msgid "Newsletter opt-in"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin.php:137
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:137
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:137
 msgid "Next"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:86
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:86
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:86
 msgid "Next Payment"
 msgstr ""
 
 #: includes/class-pspgd-privacy.php:94
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:94
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:94
 msgid "Next payment"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:68
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:68
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:68
 msgid "No"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:160
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:160
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:160
 msgid "No - end date passed"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:160
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:160
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:160
 msgid "No - goal reached"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:272
+#: includes/admin/class-pspgd-admin-form-settings.php:292
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:272
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:272
 msgid "No Turnstile keys are saved yet, so the check is not shown even when ticked. Enter them under %s; this form uses the same keys."
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:572
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:572
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:572
 msgid "No bank order reference is stored for this donation."
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:176
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:176
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:176
 msgid "No campaign logs yet."
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:918
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:918
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:918
 msgid "No donation has been confirmed. Please try again or contact us if you need help."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:58
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:58
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:58
 msgid "No donations match these filters."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:58
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:58
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:58
 msgid "No donations yet."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:109
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:109
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:109
 msgid "No events yet."
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:142
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:142
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:142
 msgid "No exchange rate available, so currencies are listed separately."
 msgstr ""
 
 #: includes/class-pspgd-subscriptions.php:67
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-subscriptions.php:67
+#: wporg-svn/trunk/includes/class-pspgd-subscriptions.php:67
 msgid "No future payments will be made."
 msgstr ""
 
 #: includes/class-pspgd-subscriptions.php:42
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-subscriptions.php:42
+#: wporg-svn/trunk/includes/class-pspgd-subscriptions.php:42
 msgid "No future recurring payments will be made."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:95
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:95
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:95
 msgid "No recurring donations yet."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:118
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:118
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:118
 msgid "No saved card yet"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:65
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:65
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:65
 msgid "Notify staff"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:208
+#: includes/admin/class-pspgd-admin-form-settings.php:228
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:208
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:208
 msgid "Off by default. When ticked, deleting the plugin from the Plugins screen permanently removes every donor, donation, recurring donation, log entry and setting. Campaign pages are kept either way."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:102
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:102
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:102
 msgid "Offer recurring donations"
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:110
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:110
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:110
 msgid "One-time"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:155
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:155
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:155
 msgid "Ongoing"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:619
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:619
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:619
 msgid "Ongoing campaign"
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:254
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:254
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:254
 msgid "Online donations are not set up yet. Please try again later."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:38
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:38
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:38
 msgid "Only the body may contain formatting: line breaks, links, bold and italic, and lists. Subjects and headings are always plain text."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:78
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:78
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:78
 msgid "Open the PSPG order"
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:146
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:146
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:146
 msgid "Open the donation log"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:128
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:128
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:128
 msgid "Optional. Shown above the Donate button, typically the logos of the cards you accept. Upload it to the media library and paste its URL."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:68
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:68
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:68
 msgid "Optional. These addresses get a short note for each new donation, and an alert when a payment is held because the bank reported a different amount. Separate several with commas. Leave blank to send none."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:52
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:52
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:52
 msgid "PSPG Order"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:326
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:326
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:326
 msgid "PSPG order"
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:560
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:560
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:560
 msgid "PSPG status sync is not available."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin.php:128
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:128
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:128
 msgid "Page %1$d of %2$d (%3$s total)"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:125
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:125
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:125
 msgid "Payment methods image"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:97
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:97
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:97
 msgid "Payment testing"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:39
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:39
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:39
 msgid "Payments"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:31
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:31
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:31
 msgid "Placeholders"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:272
+#: includes/admin/class-pspgd-admin-form-settings.php:292
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:272
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:272
 msgid "PlanetStudio Payment Gateway > Tools"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin.php:54
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:54
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:54
 msgid "PlanetStudio Payment Gateway is not active, so donations cannot be taken. Install and activate it, or switch on test mode to try the form."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:53
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:53
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:53
 msgid "PlanetStudio Payment Gateway is not active, so its banks cannot be listed. Enter the bank id by hand, or activate the gateway."
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:255
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:255
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:255
 msgid "PlanetStudio Payment Gateway is not available."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin.php:121
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:121
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:121
 msgid "Previous"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:394
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:394
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:394
 msgid "Raised all time"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:385
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:385
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:385
 msgid "Raised this month"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:165
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:165
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:165
 msgid "Recent campaign logs"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:35
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:35
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:35
 msgid "Recent donation payments created through PSPG."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:96
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:96
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:96
 msgid "Recent payment, recurring setup, and email events."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:102
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:102
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:102
 msgid "Record"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:39
 #: includes/admin/class-pspgd-admin.php:84
 #: includes/admin/class-pspgd-admin.php:85
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:39
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:84
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:85
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:39
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:84
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:85
 msgid "Recurring Donations"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:285
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:285
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:285
 msgid "Recurring activation body"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:284
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:284
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:284
 msgid "Recurring activation heading"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:283
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:283
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:283
 msgid "Recurring activation subject"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:291
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:291
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:291
 msgid "Recurring cancellation body"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:290
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:290
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:290
 msgid "Recurring cancellation heading"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:289
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:289
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:289
 msgid "Recurring cancellation subject"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:298
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:298
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:298
 msgid "Recurring cancelled after failures body"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:297
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:297
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:297
 msgid "Recurring cancelled after failures heading"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:296
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:296
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:296
 msgid "Recurring cancelled after failures subject"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:159
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:159
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:159
 msgid "Recurring charge receipt"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:282
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:282
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:282
 msgid "Recurring charge receipt body"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:281
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:281
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:281
 msgid "Recurring charge receipt heading"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:280
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:280
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:280
 msgid "Recurring charge receipt subject"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:160
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:160
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:160
 msgid "Recurring donation activated"
 msgstr ""
 
 #: includes/class-pspgd-subscriptions.php:67
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-subscriptions.php:67
+#: wporg-svn/trunk/includes/class-pspgd-subscriptions.php:67
 msgid "Recurring donation cancelled"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:162
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:162
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:162
 msgid "Recurring donation cancelled after failures"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:165
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:165
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:165
 msgid "Recurring donation cancelled by donor"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:163
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:163
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:163
 msgid "Recurring donation ended with its campaign"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:408
 #: includes/class-pspgd-privacy.php:87
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:408
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:87
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:408
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:87
 msgid "Recurring donations"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:161
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:161
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:161
 msgid "Recurring donations to this campaign have been cancelled, and the bank was asked to release their saved cards."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:301
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:301
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:301
 msgid "Recurring ended with campaign body"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:300
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:300
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:300
 msgid "Recurring ended with campaign heading"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:299
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:299
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:299
 msgid "Recurring ended with campaign subject"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:161
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:161
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:161
 msgid "Recurring payment failed"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:295
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:295
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:295
 msgid "Recurring payment failed body"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:294
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:294
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:294
 msgid "Recurring payment failed heading"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:293
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:293
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:293
 msgid "Recurring payment failed subject"
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:354
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:354
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:354
 msgid "Recurring payments are not available."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:164
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:164
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:164
 msgid "Recurring setup failed"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:288
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:288
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:288
 msgid "Recurring setup failed body"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:287
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:287
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:287
 msgid "Recurring setup failed heading"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:286
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:286
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:286
 msgid "Recurring setup failed subject"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:206
+#: includes/admin/class-pspgd-admin-form-settings.php:226
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:206
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:206
 msgid "Removing the plugin"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:58
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:58
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:58
 msgid "Reply-to address"
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:945
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:945
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:945
 msgid "Return to %s"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:239
+#: includes/admin/class-pspgd-admin-form-settings.php:259
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:239
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:239
 msgid "Reverse proxy (X-Real-IP header)"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:240
+#: includes/admin/class-pspgd-admin-form-settings.php:260
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:240
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:240
 msgid "Reverse proxy (last address in X-Forwarded-For)"
 msgstr ""
 
 #: includes/class-pspgd-emails.php:731
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-emails.php:731
+#: wporg-svn/trunk/includes/class-pspgd-emails.php:731
 msgid "Sample campaign"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:126
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:126
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:126
 msgid "Save email templates"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:225
+#: includes/admin/class-pspgd-admin-form-settings.php:245
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:225
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:225
 msgid "Save form settings"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:116
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:116
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:116
 msgid "Saved card active"
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:112
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:112
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:112
 msgid "Scheduled recurring payment"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:245
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:245
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:245
 msgid "Search donors"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:68
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:68
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:68
 msgid "Selected by default"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:144
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:144
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:144
 msgid "Send test email"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:129
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:129
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:129
 msgid "Send yourself a test"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:44
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:44
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:44
 msgid "Sending"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:130
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:130
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:130
 msgid "Sends one email, filled in with sample donation details, to %s. Save your changes first -- the test uses the saved wording."
 msgstr ""
 
+#: includes/admin/class-pspgd-admin-form-settings.php:162
+msgid "Sets the visual layout of the donation form and campaign pages. A shortcode can override it for its form with style=\"classic\", \"modern\", \"bold\" or \"editorial\"."
+msgstr ""
+
 #: includes/admin/class-pspgd-admin-form-settings.php:114
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:114
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:114
 msgid "Show a \"subscribe to our newsletter\" checkbox"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:56
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:56
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:56
 msgid "Show them"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:94
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:94
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:94
 msgid "Shown as a row of links in the footer of every email. Leave a field blank and that network is left out entirely."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:88
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:88
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:88
 msgid "Shown on a dark background, so this wants to be the white version. Leave blank to use the same logo in both."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:81
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:81
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:81
 msgid "Shown on the white background of a normal email, so this wants to be the dark or coloured version of the logo."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:93
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:93
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:93
 msgid "Social links"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:246
+#: includes/admin/class-pspgd-admin-form-settings.php:266
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:246
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:246
 msgid "Spam protection"
 msgstr ""
 
 #: includes/class-pspgd-privacy.php:90
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:90
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:90
 msgid "Started"
 msgstr ""
 
@@ -1073,152 +1687,240 @@ msgstr ""
 #: includes/admin/class-pspgd-admin-recurring.php:84
 #: includes/class-pspgd-privacy.php:78
 #: includes/class-pspgd-privacy.php:93
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:191
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:315
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:49
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:84
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:78
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:93
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:191
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:315
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:49
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:84
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:78
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:93
 msgid "Status"
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:122
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:122
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:122
 msgid "Stop taking donations when the goal is reached"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:327
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:327
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:327
 msgid "Subscription ID"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:63
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:63
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:63
 msgid "Subscription cancelled."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:65
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:65
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:65
 msgid "Subscription not found."
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:170
+#: includes/admin/class-pspgd-admin-form-settings.php:190
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:170
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:170
 msgid "Suggested amounts"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:119
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:119
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:119
 msgid "Supporters list"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:82
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:82
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:82
 msgid "Taken while test mode was on. No money moved, so it is left out of the figures above and of campaign totals."
 msgstr ""
 
 #: includes/class-pspgd-emails.php:345
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-emails.php:345
+#: wporg-svn/trunk/includes/class-pspgd-emails.php:345
 msgid "Telegram"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:109
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:109
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:109
 msgid "Template"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:330
 #: includes/admin/class-pspgd-admin-donations.php:82
 #: includes/admin/class-pspgd-admin-recurring.php:111
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:330
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:82
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:111
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:330
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:82
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:111
 msgid "Test"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:26
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:26
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:26
 msgid "Test email sent to %s."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:99
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:99
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:99
 msgid "Test mode does not contact the bank. Donations are immediately recorded as paid, marked Test, and left out of every total; recurring schedules receive a simulated saved card that is never charged."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:445
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:445
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:445
 msgid "Test mode is on. Donations taken while it is on are marked Test and left out of these figures and of campaign totals."
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:154
+#: includes/admin/class-pspgd-admin-form-settings.php:174
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:154
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:154
 msgid "Text colour"
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:913
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:913
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:913
 msgid "Thank you for your donation."
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:94
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:94
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:94
 msgid "The bank reported this payment as paid, but for a different amount or currency than the donor chose. It has been left out of every total and no receipt was sent. Compare the order in PlanetStudio Payment Gateway with your bank before doing anything else."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-recurring.php:126
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:126
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:126
 msgid "The bank returned a payment page URL with an unusual merchant path on a recent charge for this subscription. It may 404 for the donor. See the event log below for details."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:115
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:115
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:115
 msgid "The checkbox is named mc4wp-subscribe, which Mailchimp for WordPress picks up through its \"other forms\" integration. This plugin does not store the choice itself."
 msgstr ""
 
 #: includes/class-pspgd-privacy.php:139
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:139
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:139
 msgid "The donor record was anonymised. Donation amounts and dates are kept as financial records, with nothing identifying the donor."
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:195
+#: includes/admin/class-pspgd-admin-form-settings.php:215
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:195
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:195
 msgid "The event log records every payment, email and scheduled decision. Older entries are deleted automatically. Set this to 0 to keep everything."
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:256
+#: includes/admin/class-pspgd-admin-form-settings.php:276
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:256
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:256
 msgid "The form refuses more than %1$d donation attempts from one address in %2$d minutes. Behind a CDN or reverse proxy every visitor arrives from the proxy's address, so choose the header your proxy writes the real address into. Choose a header only if your proxy sets it: otherwise a visitor can write it themselves."
 msgstr ""
 
 #: includes/class-pspgd-campaigns.php:123
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:123
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:123
 msgid "The goal is in %s. Donations in other currencies are converted at the daily exchange rate and counted toward it. The campaign stops taking donations when the end date passes, or when the goal is reached if the box above is ticked. Its recurring donations are then cancelled. Pushing the end date out, raising the goal or unticking the box reopens it, but donors already cancelled are not restored. Leave the end date blank for an ongoing campaign."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:74
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:74
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:74
 msgid "The image at the top of every email. Upload both to the media library and paste the URLs here. A reader whose mail app is in dark mode is shown the dark-mode version; everyone else sees the normal one. Left blank, the theme's logo is used, and with no theme logo the site name is shown instead. Colours and font come from Form Settings > Appearance."
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:412
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:412
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:412
 msgid "The saved card could not be revoked at the gateway."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:27
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:27
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:27
 msgid "The test email could not be sent. Check the site mail configuration."
 msgstr ""
 
 #: includes/class-pspgd-subscriptions.php:39
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-subscriptions.php:39
+#: wporg-svn/trunk/includes/class-pspgd-subscriptions.php:39
 msgid "This cancellation link is invalid or has already been used."
 msgstr ""
 
 #: includes/class-pspgd-subscriptions.php:52
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-subscriptions.php:52
+#: wporg-svn/trunk/includes/class-pspgd-subscriptions.php:52
 msgid "This cancellation request is invalid."
 msgstr ""
 
 #: includes/class-pspgd-privacy.php:130
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:130
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:130
 msgid "This donor has a recurring donation that is still active. Cancel it first -- erasing the record would leave a saved card being charged with no way to contact them about it."
 msgstr ""
 
 #: includes/class-pspgd-subscriptions.php:59
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-subscriptions.php:59
+#: wporg-svn/trunk/includes/class-pspgd-subscriptions.php:59
 msgid "This recurring donation has already been cancelled."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin.php:42
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin.php:42
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin.php:42
 msgid "This version of PlanetStudio Payment Gateway (%1$s) is missing parts this plugin relies on: %2$s. Payments may not be confirmed, checked or cancelled correctly. Update both plugins, and check the donation log before relying on it."
 msgstr ""
 
 #: includes/class-pspgd-emails.php:347
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-emails.php:347
+#: wporg-svn/trunk/includes/class-pspgd-emails.php:347
 msgid "TikTok"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:100
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:100
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:100
 msgid "Time"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:241
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:241
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:241
 msgid "To"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:151
+#: includes/admin/class-pspgd-admin-form-settings.php:171
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:151
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:151
 msgid "Top borders, focus rings and soft backgrounds."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:107
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:107
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:107
 msgid "Turn recurring off while saved-card payments are unavailable at the bank. Donors can still give once."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:135
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:135
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:135
 msgid "Two-letter codes, comma-separated, e.g. \"en, hy\". Leave blank to follow Polylang, or the site language when Polylang is not installed. Each donor is written to in the language they gave in."
 msgstr ""
 
@@ -1227,81 +1929,133 @@ msgstr ""
 #: includes/admin/class-pspgd-admin-donations.php:47
 #: includes/class-pspgd-notifications.php:122
 #: includes/class-pspgd-privacy.php:77
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:200
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:316
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:47
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:122
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-privacy.php:77
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:200
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:316
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:47
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:122
+#: wporg-svn/trunk/includes/class-pspgd-privacy.php:77
 msgid "Type"
 msgstr ""
 
 #: includes/class-pspgd-exchange-rates.php:77
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-exchange-rates.php:77
+#: wporg-svn/trunk/includes/class-pspgd-exchange-rates.php:77
 msgid "Unable to retrieve the current exchange rate. Please try again shortly."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:32
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:32
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:32
 msgid "Use these anywhere in a subject, heading or body. A placeholder with nothing behind it -- a campaign name on a donation that had no campaign -- is replaced with nothing."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:143
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:143
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:143
 msgid "Used by the donation form, campaign pages, the payment result screen and every email."
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:270
+#: includes/admin/class-pspgd-admin-form-settings.php:290
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:270
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:270
 msgid "Uses the Turnstile keys saved in PlanetStudio Payment Gateway. If Cloudflare cannot be reached the donation is refused, so make a test donation after switching this on."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:119
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:119
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:119
 msgid "View"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:249
+#: includes/admin/class-pspgd-admin-form-settings.php:269
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:249
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:249
 msgid "Visitor address"
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:922
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:922
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:922
 msgid "We will email your receipt once the bank confirms the donation."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:105
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:105
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:105
 msgid "Weekly"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:257
+#: includes/admin/class-pspgd-admin-form-settings.php:277
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:257
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:257
 msgid "What each source holds for your own visit right now -- pick the one that shows your own address:"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-form-settings.php:92
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:92
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:92
 msgid "When ticked and you offer more than one currency, campaign progress bars convert every donation into the goal currency. Once a day your site downloads public exchange rates from the free currency-api project; no donor, donation or site data is sent. See External services in the readme for details. Left unticked, nothing is downloaded and campaigns show each currency separately."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:61
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:61
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:61
 msgid "Where a donor's reply goes. Leave blank and replies go to the from address, which nobody reads."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:105
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:105
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:105
 msgid "Wording"
 msgstr ""
 
 #: includes/class-pspgd-emails.php:346
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-emails.php:346
+#: wporg-svn/trunk/includes/class-pspgd-emails.php:346
 msgid "X"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:68
 #: includes/class-pspgd-campaigns.php:158
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:68
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-campaigns.php:158
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:68
+#: wporg-svn/trunk/includes/class-pspgd-campaigns.php:158
 msgid "Yes"
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:124
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:124
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:124
 msgid "Yes, do not name them publicly"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:203
-#: includes/admin/class-pspgd-admin-form-settings.php:282
+#: includes/admin/class-pspgd-admin-form-settings.php:302
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:203
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:282
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:203
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:282
 msgid "You do not have permission to change these settings."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-email-settings.php:175
 #: includes/admin/class-pspgd-admin-recurring.php:156
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:175
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:156
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:175
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:156
 msgid "You do not have permission to do this."
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:285
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:285
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:285
 msgid "You do not have permission to export donations."
 msgstr ""
 
@@ -1309,49 +2063,79 @@ msgstr ""
 #: includes/admin/class-pspgd-admin-email-settings.php:14
 #: includes/admin/class-pspgd-admin-form-settings.php:13
 #: includes/admin/class-pspgd-admin-recurring.php:20
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:14
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-email-settings.php:14
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:13
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-recurring.php:20
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:14
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-email-settings.php:14
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:13
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-recurring.php:20
 msgid "You do not have permission to view this page."
 msgstr ""
 
 #: includes/class-pspgd-emails.php:344
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-emails.php:344
+#: wporg-svn/trunk/includes/class-pspgd-emails.php:344
 msgid "YouTube"
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:914
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:914
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:914
 msgid "Your payment has been confirmed. A receipt has been sent to your email address."
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:921
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:921
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:921
 msgid "Your payment is being confirmed."
 msgstr ""
 
 #: includes/class-pspgd-pspg.php:917
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-pspg.php:917
+#: wporg-svn/trunk/includes/class-pspgd-pspg.php:917
 msgid "Your payment was not completed."
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:102
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:102
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:102
 msgid "[Test] "
 msgstr ""
 
 #: includes/class-pspgd-emails.php:760
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-emails.php:760
+#: wporg-svn/trunk/includes/class-pspgd-emails.php:760
 msgid "[Test] %s"
 msgstr ""
 
 #: includes/class-pspgd-notifications.php:51
+#: wporg-svn/tags/1.0.3/includes/class-pspgd-notifications.php:51
+#: wporg-svn/trunk/includes/class-pspgd-notifications.php:51
 msgid "a donor"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:201
+#: includes/admin/class-pspgd-admin-form-settings.php:221
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:201
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:201
 msgid "days"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:405
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:405
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:405
 msgid "gave in the last 12 months"
 msgstr ""
 
 #: includes/admin/class-pspgd-admin-donations.php:416
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-donations.php:416
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-donations.php:416
 msgid "none active yet"
 msgstr ""
 
-#: includes/admin/class-pspgd-admin-form-settings.php:260
+#: includes/admin/class-pspgd-admin-form-settings.php:280
+#: wporg-svn/tags/1.0.3/includes/admin/class-pspgd-admin-form-settings.php:260
+#: wporg-svn/trunk/includes/admin/class-pspgd-admin-form-settings.php:260
 msgid "not set"
 msgstr ""
