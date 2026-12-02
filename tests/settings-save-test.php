@@ -97,6 +97,16 @@ run_tests(
 			assert_same( 6, settings_form( array() )['pspgd_radius'], 'No radius posted means the default.' );
 		},
 
+		'form style accepts known styles and falls back to classic otherwise' => static function (): void {
+			settings_reset();
+
+			assert_same( 'modern', settings_form( array( 'form_style' => 'modern' ) )['pspgd_form_style'], 'A known style is saved.' );
+			assert_same( 'modern', settings_form( array( 'form_style' => 'MODERN' ) )['pspgd_form_style'], 'Case is normalised before checking known styles.' );
+			assert_same( 'classic', settings_form( array( 'form_style' => 'unknown-style' ) )['pspgd_form_style'], 'An unknown style falls back to classic.' );
+			assert_same( 'classic', settings_form( array( 'form_style' => array( 'modern' ) ) )['pspgd_form_style'], 'A non-scalar value falls back to classic.' );
+			assert_same( 'classic', settings_form( array() )['pspgd_form_style'], 'Missing form style defaults to classic.' );
+		},
+
 		'suggested amounts are parsed per shown currency, and others are kept' => static function (): void {
 			settings_reset();
 			update_option( 'pspgd_amount_presets', array( 'EUR' => array( 10.0 ), 'USD' => array( 5.0 ) ) );
