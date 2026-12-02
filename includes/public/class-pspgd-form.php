@@ -153,10 +153,17 @@ final class PSPGD_Form {
 			array(
 				'privacy_policy_url' => get_privacy_policy_url(),
 				'campaign_id'        => 0,
+				'style'              => '',
 			),
 			(array) $atts,
 			'pspgd_donation_form'
 		);
+
+		$requested_style = sanitize_key( (string) $atts['style'] );
+		$style           = in_array( $requested_style, PSPGD_Settings::known_styles(), true )
+			? $requested_style
+			: PSPGD_Settings::form_style();
+		$form_classes    = 'pspgd-donation-form' . ( 'modern' === $style ? ' pspgd-donation-form--modern' : '' );
 
 		$campaign_status = PSPGD_Campaigns::status( (int) $atts['campaign_id'] );
 		if ( empty( $campaign_status['open'] ) ) {
@@ -189,7 +196,7 @@ final class PSPGD_Form {
 
 		ob_start();
 		?>
-		<form class="pspgd-donation-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-amount-presets="<?php echo esc_attr( wp_json_encode( $amount_presets ) ); ?>" data-min-amounts="<?php echo esc_attr( wp_json_encode( PSPGD_I18n::min_amounts() ) ); ?>" data-max-amounts="<?php echo esc_attr( wp_json_encode( PSPGD_I18n::max_amounts() ) ); ?>" data-campaign-support-label="<?php echo esc_attr( $atts['campaign_id'] ? PSPGD_I18n::fill( PSPGD_I18n::t( 'campaign_support', 'Support %s' ), get_the_title( (int) $atts['campaign_id'] ) ) : '' ); ?>" data-recurring-enabled="<?php echo esc_attr( $recurring_enabled ? '1' : '0' ); ?>" data-restore-amount="<?php echo esc_attr( (string) ( $values['amount'] ?? '' ) ); ?>" data-restore-currency="<?php echo esc_attr( (string) ( $values['currency'] ?? '' ) ); ?>" data-restore-type="<?php echo esc_attr( (string) ( $values['donation_type'] ?? '' ) ); ?>">
+		<form class="<?php echo esc_attr( $form_classes ); ?>" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-amount-presets="<?php echo esc_attr( wp_json_encode( $amount_presets ) ); ?>" data-min-amounts="<?php echo esc_attr( wp_json_encode( PSPGD_I18n::min_amounts() ) ); ?>" data-max-amounts="<?php echo esc_attr( wp_json_encode( PSPGD_I18n::max_amounts() ) ); ?>" data-campaign-support-label="<?php echo esc_attr( $atts['campaign_id'] ? PSPGD_I18n::fill( PSPGD_I18n::t( 'campaign_support', 'Support %s' ), get_the_title( (int) $atts['campaign_id'] ) ) : '' ); ?>" data-recurring-enabled="<?php echo esc_attr( $recurring_enabled ? '1' : '0' ); ?>" data-restore-amount="<?php echo esc_attr( (string) ( $values['amount'] ?? '' ) ); ?>" data-restore-currency="<?php echo esc_attr( (string) ( $values['currency'] ?? '' ) ); ?>" data-restore-type="<?php echo esc_attr( (string) ( $values['donation_type'] ?? '' ) ); ?>">
 			<input type="hidden" name="action" value="pspgd_donation_submit">
 			<input type="hidden" name="amount" value="">
 			<input type="hidden" name="campaign_id" value="<?php echo esc_attr( (string) absint( $atts['campaign_id'] ) ); ?>">

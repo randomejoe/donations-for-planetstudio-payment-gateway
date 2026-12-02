@@ -143,6 +143,24 @@ final class PSPGD_Admin_Form_Settings {
 				<p><?php esc_html_e( 'Used by the donation form, campaign pages, the payment result screen and every email.', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></p>
 				<table class="form-table" role="presentation">
 					<tr>
+						<th scope="row"><label for="pspgd-form-style"><?php esc_html_e( 'Form style', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></label></th>
+						<td>
+							<?php
+							$form_styles   = array(
+								'classic' => __( 'Classic', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
+								'modern'  => __( 'Modern Soft Card', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
+							);
+							$current_style = PSPGD_Settings::form_style();
+							?>
+							<select id="pspgd-form-style" name="form_style">
+								<?php foreach ( $form_styles as $style_key => $style_label ) : ?>
+									<option value="<?php echo esc_attr( $style_key ); ?>" <?php selected( $current_style, $style_key ); ?>><?php echo esc_html( $style_label ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php esc_html_e( 'Sets the visual layout of the donation form and campaign pages. You can override it per shortcode with style="modern" or style="classic".', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></p>
+						</td>
+					</tr>
+					<tr>
 						<th scope="row"><label for="pspgd-color-primary"><?php esc_html_e( 'Main colour', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></label></th>
 						<td><input type="color" id="pspgd-color-primary" name="colors[primary]" value="<?php echo esc_attr( $colors['primary'] ); ?>"> <span class="description"><?php esc_html_e( 'Buttons, selected options, links and the progress bar. White text sits on it, so pick something dark enough.', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></span></td>
 					</tr>
@@ -342,7 +360,9 @@ final class PSPGD_Admin_Form_Settings {
 		$options['pspgd_languages'] = array_values( array_unique( $languages ) );
 
 		// Appearance.
-		$posted_colors = $list( 'colors' );
+		$form_style                  = sanitize_key( $text( 'form_style', 'classic' ) );
+		$options['pspgd_form_style'] = in_array( $form_style, PSPGD_Settings::known_styles(), true ) ? $form_style : 'classic';
+		$posted_colors               = $list( 'colors' );
 		$colors        = array();
 		foreach ( array( 'primary', 'accent', 'text' ) as $key ) {
 			$color = PSPGD_Settings::sanitize_hex( is_scalar( $posted_colors[ $key ] ?? '' ) ? (string) ( $posted_colors[ $key ] ?? '' ) : '' );

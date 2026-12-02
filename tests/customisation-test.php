@@ -46,12 +46,69 @@ require_once dirname( __DIR__ ) . '/includes/class-pspgd-pspg.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-payments.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-exchange-rates.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-i18n.php';
+require_once dirname( __DIR__ ) . '/includes/class-pspgd-security.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-campaigns.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-subscriptions.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-emails.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-cancel-links.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-capability.php';
 require_once dirname( __DIR__ ) . '/includes/public/class-pspgd-form.php';
+
+if ( ! defined( 'PSPGD_URL' ) ) {
+	define( 'PSPGD_URL', 'https://example.test/wp-content/plugins/pspgd/' );
+}
+if ( ! defined( 'PSPGD_VERSION' ) ) {
+	define( 'PSPGD_VERSION', '1.0.3' );
+}
+function shortcode_atts( array $pairs, array $atts, string $shortcode = '' ): array {
+	$out = array();
+	foreach ( $pairs as $name => $default ) {
+		$out[ $name ] = array_key_exists( $name, $atts ) ? $atts[ $name ] : $default;
+	}
+	return $out;
+}
+function get_privacy_policy_url(): string {
+	return 'https://example.test/privacy-policy/';
+}
+function wp_script_is( string $handle, string $list = 'enqueued' ): bool {
+	return false;
+}
+function wp_register_style( string $handle, string $src, array $deps = array(), $ver = false, string $media = 'all' ): bool {
+	return true;
+}
+function wp_register_script( string $handle, string $src, array $deps = array(), $ver = false, $in_footer = false ): bool {
+	return true;
+}
+function wp_enqueue_style( string $handle ): void {}
+function wp_enqueue_script( string $handle ): void {}
+function wp_add_inline_style( string $handle, string $data ): bool {
+	return true;
+}
+function wp_localize_script( string $handle, string $object_name, array $l10n ): bool {
+	return true;
+}
+function rest_url( string $path = '' ): string {
+	return 'https://example.test/wp-json/' . ltrim( $path, '/' );
+}
+function admin_url( string $path = '' ): string {
+	return 'https://example.test/wp-admin/' . ltrim( $path, '/' );
+}
+function wp_referer_field( bool $display = true ): string {
+	return '';
+}
+function esc_html_e( string $text, string $domain = '' ): void {
+	echo esc_html( $text );
+}
+function esc_attr_e( string $text, string $domain = '' ): void {
+	echo esc_attr( $text );
+}
+function checked( $checked, $current = true, bool $display = true ): string {
+	$result = (string) $checked === (string) $current ? 'checked="checked"' : '';
+	if ( $display ) {
+		echo $result;
+	}
+	return $result;
+}
 
 /** A fresh install: none of the settings the other tests start from. */
 function customisation_fresh_install( array $options = array() ): void {
@@ -221,6 +278,30 @@ run_tests(
 
 			assert_contains( '--pspgd-font:"Open Sans", Arial, sans-serif;', $css, 'Quotes are how CSS names a font with a space in it.' );
 			assert_not_contains( '&quot;', $css, 'An HTML entity in a stylesheet is invalid CSS: the inputs and buttons lost their font.' );
+		},
+
+		'the form style setting and shortcode attribute control the form modifier class' => static function (): void {
+			customisation_fresh_install();
+
+			assert_same( array( 'classic', 'modern' ), PSPGD_Settings::known_styles(), 'Known styles include classic and modern.' );
+			assert_same( 'classic', PSPGD_Settings::form_style(), 'Default form style is classic.' );
+
+			$html_modern = PSPGD_Form::render_shortcode( array( 'style' => 'modern' ) );
+			assert_contains( 'class="pspgd-donation-form pspgd-donation-form--modern"', $html_modern, 'Shortcode style="modern" adds the modern modifier class.' );
+
+			customisation_fresh_install( array( 'pspgd_form_style' => 'modern' ) );
+			assert_same( 'modern', PSPGD_Settings::form_style(), 'Saved modern style is returned.' );
+			$html_from_setting = PSPGD_Form::render_shortcode( array( 'style' => 'invalid-style' ) );
+			assert_contains( 'class="pspgd-donation-form pspgd-donation-form--modern"', $html_from_setting, 'Invalid shortcode style falls back to the saved setting.' );
+
+			$html_classic_override = PSPGD_Form::render_shortcode( array( 'style' => 'classic' ) );
+			assert_contains( 'class="pspgd-donation-form"', $html_classic_override, 'Shortcode style="classic" overrides a modern site setting.' );
+			assert_not_contains( 'pspgd-donation-form--modern', $html_classic_override, 'Classic override omits the modern modifier class.' );
+
+			customisation_fresh_install( array( 'pspgd_form_style' => 'unknown' ) );
+			assert_same( 'classic', PSPGD_Settings::form_style(), 'Unknown saved style falls back to classic.' );
+			$html_fallback = PSPGD_Form::render_shortcode( array( 'style' => 'bogus' ) );
+			assert_not_contains( 'pspgd-donation-form--modern', $html_fallback, 'Invalid shortcode and setting both fall back to classic.' );
 		},
 
 		'an email with no logo set uses the theme logo, and with none shows the site name' => static function (): void {

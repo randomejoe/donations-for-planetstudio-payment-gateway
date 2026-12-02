@@ -122,6 +122,22 @@ final class PSPGD_Settings {
 	// -----------------------------------------------------------------
 
 	/**
+	 * Donation form and campaign visual styles the plugin ships.
+	 *
+	 * @return string[]
+	 */
+	public static function known_styles(): array {
+		return array( 'classic', 'modern' );
+	}
+
+	/** Visual style used by the donation form and campaign pages. */
+	public static function form_style(): string {
+		$style = sanitize_key( (string) get_option( 'pspgd_form_style', 'classic' ) );
+
+		return in_array( $style, self::known_styles(), true ) ? $style : 'classic';
+	}
+
+	/**
 	 * Brand colours used by the form, the campaign page, the payment return
 	 * screen and every email.
 	 *
