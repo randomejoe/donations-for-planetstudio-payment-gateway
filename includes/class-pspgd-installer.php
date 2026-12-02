@@ -133,6 +133,7 @@ final class PSPGD_Installer {
 			'pspgd_show_supporters',
 			'pspgd_payment_image_url',
 			'pspgd_languages',
+			'pspgd_form_style',
 			'pspgd_colors',
 			'pspgd_font_family',
 			'pspgd_radius',

@@ -97,6 +97,16 @@ run_tests(
 			assert_same( 6, settings_form( array() )['pspgd_radius'], 'No radius posted means the default.' );
 		},
 
+		'form style accepts known styles and falls back to classic for anything else' => static function (): void {
+			settings_reset();
+
+			assert_same( 'bold', settings_form( array( 'form_style' => 'bold' ) )['pspgd_form_style'], 'Bold Campaign style is stored.' );
+			assert_same( 'classic', settings_form( array( 'form_style' => 'classic' ) )['pspgd_form_style'], 'Classic style is stored.' );
+			assert_same( 'classic', settings_form( array( 'form_style' => 'unknown-style' ) )['pspgd_form_style'], 'An unknown style falls back to classic.' );
+			assert_same( 'classic', settings_form( array( 'form_style' => array( 'bold' ) ) )['pspgd_form_style'], 'A list posted as style falls back to classic.' );
+			assert_same( 'classic', settings_form( array() )['pspgd_form_style'], 'Missing style defaults to classic.' );
+		},
+
 		'suggested amounts are parsed per shown currency, and others are kept' => static function (): void {
 			settings_reset();
 			update_option( 'pspgd_amount_presets', array( 'EUR' => array( 10.0 ), 'USD' => array( 5.0 ) ) );

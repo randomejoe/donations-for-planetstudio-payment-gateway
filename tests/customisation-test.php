@@ -40,12 +40,68 @@ function get_theme_mod( string $name, $default = false ) {
 function wp_get_attachment_image_url( int $id, string $size = 'thumbnail' ) {
 	return $id > 0 ? 'https://example.org/wp-content/uploads/logo-' . $id . '.png' : false;
 }
+if ( ! defined( 'PSPGD_URL' ) ) {
+	define( 'PSPGD_URL', 'https://example.test/wp-content/plugins/pspgd/' );
+}
+if ( ! defined( 'PSPGD_VERSION' ) ) {
+	define( 'PSPGD_VERSION', '1.0.3' );
+}
+function shortcode_atts( array $pairs, array $atts, string $shortcode = '' ): array {
+	$out = array();
+	foreach ( $pairs as $name => $default ) {
+		$out[ $name ] = array_key_exists( $name, $atts ) ? $atts[ $name ] : $default;
+	}
+	return $out;
+}
+function get_privacy_policy_url(): string {
+	return 'https://example.test/privacy-policy';
+}
+function wp_script_is( string $handle, string $status = 'enqueued' ): bool {
+	return false;
+}
+function wp_register_style( string $handle, string $src, array $deps = array(), $ver = false ): bool {
+	return true;
+}
+function wp_register_script( string $handle, string $src, array $deps = array(), $ver = false, $in_footer = false ): bool {
+	return true;
+}
+function wp_enqueue_style( string $handle ): void {}
+function wp_enqueue_script( string $handle ): void {}
+function wp_add_inline_style( string $handle, string $data ): bool {
+	return true;
+}
+function wp_localize_script( string $handle, string $object_name, array $l10n ): bool {
+	return true;
+}
+function rest_url( string $path = '' ): string {
+	return 'https://example.test/wp-json/' . ltrim( $path, '/' );
+}
+function admin_url( string $path = '' ): string {
+	return 'https://example.test/wp-admin/' . ltrim( $path, '/' );
+}
+function wp_referer_field( bool $echo = true ): string {
+	return '';
+}
+function esc_attr_e( string $text, string $domain = '' ): void {
+	echo esc_attr( $text );
+}
+function esc_html_e( string $text, string $domain = '' ): void {
+	echo esc_html( $text );
+}
+function checked( $checked, $current = true, bool $echo = true ): string {
+	$result = (string) $checked === (string) $current ? ' checked="checked"' : '';
+	if ( $echo ) {
+		echo $result;
+	}
+	return $result;
+}
 
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-repository.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-pspg.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-payments.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-exchange-rates.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-i18n.php';
+require_once dirname( __DIR__ ) . '/includes/class-pspgd-security.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-campaigns.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-subscriptions.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-emails.php';
@@ -221,6 +277,31 @@ run_tests(
 
 			assert_contains( '--pspgd-font:"Open Sans", Arial, sans-serif;', $css, 'Quotes are how CSS names a font with a space in it.' );
 			assert_not_contains( '&quot;', $css, 'An HTML entity in a stylesheet is invalid CSS: the inputs and buttons lost their font.' );
+		},
+
+		'the form style comes from settings and can be overridden on the shortcode' => static function (): void {
+			customisation_fresh_install();
+
+			assert_same( array( 'classic', 'bold' ), PSPGD_Settings::known_styles(), 'Known styles include classic and bold.' );
+			assert_same( 'classic', PSPGD_Settings::form_style(), 'Fresh install defaults to classic.' );
+
+			$default_html = PSPGD_Form::render_shortcode();
+			assert_contains( 'class="pspgd-donation-form"', $default_html, 'Default render uses classic class without modifier.' );
+			assert_not_contains( 'pspgd-donation-form--bold', $default_html, 'Classic form does not get bold modifier.' );
+
+			$bold_shortcode_html = PSPGD_Form::render_shortcode( array( 'style' => 'bold' ) );
+			assert_contains( 'class="pspgd-donation-form pspgd-donation-form--bold"', $bold_shortcode_html, 'Shortcode style="bold" adds bold modifier.' );
+
+			$invalid_shortcode_html = PSPGD_Form::render_shortcode( array( 'style' => 'unknown' ) );
+			assert_not_contains( 'pspgd-donation-form--bold', $invalid_shortcode_html, 'Invalid shortcode style falls back to classic setting.' );
+
+			update_option( 'pspgd_form_style', 'bold' );
+			assert_same( 'bold', PSPGD_Settings::form_style(), 'Setting bold style is returned.' );
+			assert_contains( 'pspgd-donation-form--bold', PSPGD_Form::render_shortcode( array( 'style' => 'unknown' ) ), 'Invalid shortcode style falls back to stored bold setting.' );
+			assert_not_contains( 'pspgd-donation-form--bold', PSPGD_Form::render_shortcode( array( 'style' => 'classic' ) ), 'Shortcode style="classic" overrides a bold site setting.' );
+
+			update_option( 'pspgd_form_style', 'not-a-style' );
+			assert_same( 'classic', PSPGD_Settings::form_style(), 'Unknown stored style falls back to classic.' );
 		},
 
 		'an email with no logo set uses the theme logo, and with none shows the site name' => static function (): void {
