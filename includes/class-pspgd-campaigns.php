@@ -623,7 +623,8 @@ final class PSPGD_Campaigns {
 				: PSPGD_I18n::t( 'campaign_eyebrow_ended', 'Campaign closed' );
 		}
 		$form_label       = PSPGD_I18n::fill( PSPGD_I18n::t( 'campaign_support', 'Support %s' ), get_the_title( $campaign_id ) );
-		$campaign_classes = 'pspgd-campaign' . ( 'modern' === PSPGD_Settings::form_style() ? ' pspgd-campaign--modern' : '' );
+		$campaign_style   = PSPGD_Settings::form_style();
+		$campaign_classes = 'pspgd-campaign' . ( 'classic' === $campaign_style ? '' : ' pspgd-campaign--' . $campaign_style );
 
 		ob_start();
 		?>

@@ -159,11 +159,11 @@ final class PSPGD_Form {
 			'pspgd_donation_form'
 		);
 
-		$requested_style = sanitize_key( (string) $atts['style'] );
+		$requested_style = is_scalar( $atts['style'] ) ? sanitize_key( (string) $atts['style'] ) : '';
 		$style           = in_array( $requested_style, PSPGD_Settings::known_styles(), true )
 			? $requested_style
 			: PSPGD_Settings::form_style();
-		$form_classes    = 'pspgd-donation-form' . ( 'modern' === $style ? ' pspgd-donation-form--modern' : '' );
+		$form_classes    = 'pspgd-donation-form' . ( 'classic' === $style ? '' : ' pspgd-donation-form--' . $style );
 
 		$campaign_status = PSPGD_Campaigns::status( (int) $atts['campaign_id'] );
 		if ( empty( $campaign_status['open'] ) ) {

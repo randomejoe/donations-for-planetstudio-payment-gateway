@@ -148,7 +148,8 @@ final class PSPGD_Admin_Form_Settings {
 							<?php
 							$form_styles   = array(
 								'classic' => __( 'Classic', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
-								'modern'  => __( 'Modern Soft Card', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
+								'modern' => __( 'Modern Soft Card', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
+								'bold' => __( 'Bold Campaign', 'joedavtian-donations-for-planetstudio-payment-gateway' ),
 							);
 							$current_style = PSPGD_Settings::form_style();
 							?>
@@ -157,7 +158,7 @@ final class PSPGD_Admin_Form_Settings {
 									<option value="<?php echo esc_attr( $style_key ); ?>" <?php selected( $current_style, $style_key ); ?>><?php echo esc_html( $style_label ); ?></option>
 								<?php endforeach; ?>
 							</select>
-							<p class="description"><?php esc_html_e( 'Sets the visual layout of the donation form and campaign pages. You can override it per shortcode with style="modern" or style="classic".', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Sets the visual layout of the donation form and campaign pages. A shortcode can override it for its form with style="classic", "modern", "bold" or "editorial".', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></p>
 						</td>
 					</tr>
 					<tr>
