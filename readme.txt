@@ -2,10 +2,10 @@
 Contributors: joedavtian
 Tags: donations, recurring donations, fundraising, campaigns, armenian banks
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: planetstudio-payment-gateway
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -184,6 +184,21 @@ Yes, activated on one site or for the whole network. Each site has its own donat
 7. Form settings: bank, currencies, test mode and recurring giving.
 
 == Changelog ==
+
+= 1.1.1 =
+A fixes-only release. Updating is recommended, above all if you take recurring donations.
+
+* Recurring donations: a charge that times out, gets a server error from the bank or is interrupted is now checked with the bank instead of being charged again, and the donor's schedule follows the result.
+* Recurring donations: one that is cancelled stays cancelled, even if a charge or its first payment finishes afterwards. Donors can also cancel while a charge is running.
+* Recurring donations: nothing is charged, or counted as a failed payment, while test mode is on or PlanetStudio Payment Gateway is not running. Charges that came due meanwhile are made once that ends.
+* Recurring donations are offered on the form only when your bank can take them.
+* Visitors who are logged in to the site can donate again; their form was always refused as expired.
+* Idram and Telcell: donors are now sent on to the wallet with the payment details it needs.
+* Changing the currency on the form no longer keeps the old currency's amount, and dram amounts are charged in whole dram, as they are shown.
+* A name typed into the form changes a known donor's record only once the donation is paid.
+* A payment the bank confirms late is now recorded and receipted, and one-time receipts show the bank reference.
+* Campaigns: editing a funded campaign no longer reopens it unless its goal, end date or closing rule changed; combined totals keep counting a currency you stop offering; the status box shows the goal in the right currency.
+* Form errors are shown on sites with a persistent object cache, CSV exports no longer repeat or skip rows, a donor cannot be erased while being charged, and a failed database setup is retried and reported.
 
 = 1.1.0 =
 * Three new looks for the donation form and campaign pages: Modern Soft Card, Bold Campaign and Minimal Editorial. Choose one under **Donations > Form Settings > Appearance**. Classic stays the default, so updating changes nothing until you pick another.

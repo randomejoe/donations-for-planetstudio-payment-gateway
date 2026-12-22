@@ -6,7 +6,7 @@ This is an independent add-on. It is not made or supported by PlanetStudio.
 
 ## Requirements
 
-* WordPress 6.5 or later (tested up to 7.1)
+* WordPress 6.5 or later (tested up to 7.2)
 * PHP 7.4 or later
 * PlanetStudio Payment Gateway, active, with your bank's credentials set up
 * Recurring donations need a bank on the ArCa network in PSPG. Other banks take one-time donations.

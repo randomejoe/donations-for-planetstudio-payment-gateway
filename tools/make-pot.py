@@ -27,7 +27,7 @@ PLURAL = re.compile(
     r"\b_n\(\s*(['\"])(?P<one>(?:\\.|(?!\1).)*)\1\s*,\s*(['\"])(?P<many>(?:\\.|(?!\3).)*)\3\s*,"
 )
 
-SKIP_DIRS = {'.git', 'languages', 'tests', 'tools', 'vendor', 'node_modules'}
+SKIP_DIRS = {'.git', 'dist', 'languages', 'tests', 'tools', 'vendor', 'node_modules', 'wporg-svn'}
 
 
 def unescape(text, quote):
