@@ -55,7 +55,11 @@ final class PSPGD_Payments {
 			return;
 		}
 
-		if ( ! PSPGD_Repository::mark_donation_processing( (int) $donation->id ) ) {
+		// Money the bank says it took is booked even if the donation had already
+		// been given up on.
+		if ( ! PSPGD_Repository::mark_donation_processing( (int) $donation->id )
+			&& ! ( 'paid' === $status && PSPGD_Repository::transition_donation_status( (int) $donation->id, array( 'failed', 'abandoned' ), 'processing' ) )
+		) {
 			return;
 		}
 
@@ -67,12 +71,27 @@ final class PSPGD_Payments {
 
 		PSPGD_Repository::update_donation_status( (int) $donation->id, $status, $reference );
 
+		$settled_donation         = clone $donation;
+		$settled_donation->status = $status;
+		if ( '' !== $reference ) {
+			$settled_donation->transaction_reference = $reference;
+		}
+
+		if ( 'paid' === $status ) {
+			self::confirm_donor_details( $donation );
+		}
+
+		// The first payment of a recurring donation is confirmed by the
+		// activation email instead, unless there is nothing left to activate.
+		$needs_receipt = 'paid' === $status;
+
 		if ( 'paid' === $status && 'recurring_initial' === $donation->type && (int) $donation->subscription_id > 0 ) {
 			$binding_id   = (string) ( $report['binding_id'] ?? '' );
 			$subscription = PSPGD_Repository::find_subscription( (int) $donation->subscription_id );
 			if ( '' !== $binding_id && $subscription ) {
-				PSPGD_Subscriptions::activate( $subscription, $binding_id );
+				$needs_receipt = ! PSPGD_Subscriptions::activate( $subscription, $binding_id );
 			} elseif ( $subscription ) {
+				$needs_receipt = false;
 				if ( ! PSPGD_Repository::event_exists( 'subscription', (int) $subscription->id, 'recurring_binding_missing' ) ) {
 					// The donor was charged, so this is not an abandoned signup
 					// and must never be swept up by the abandonment purge -- it
@@ -97,8 +116,14 @@ final class PSPGD_Payments {
 		// the payment being confirmed.
 		$defer_receipt = ! empty( $context['defer_receipt'] );
 
-		if ( 'paid' === $status && 'recurring_initial' !== $donation->type && ! $defer_receipt ) {
-			PSPGD_Emails::send_receipt( $donation );
+		// charge_once() moves its own subscription on; any other report about a
+		// scheduled charge settles one it had to leave open.
+		if ( 'recurring' === $donation->type && ! $defer_receipt && (int) $donation->subscription_id > 0 && in_array( $status, array( 'paid', 'failed' ), true ) ) {
+			PSPGD_Recurring::settle_late_charge( (int) $donation->subscription_id, 'paid' === $status );
+		}
+
+		if ( $needs_receipt && ! $defer_receipt ) {
+			PSPGD_Emails::send_receipt( $settled_donation );
 		}
 		// The donation just changed state, so the figures above the donation
 		// log are stale; drop them rather than showing a confirmed payment
@@ -128,7 +153,34 @@ final class PSPGD_Payments {
 		);
 
 		if ( 'paid' === $status ) {
-			self::after_paid( $donation, $reference );
+			self::after_paid( $settled_donation );
+		}
+	}
+
+	/**
+	 * Keep the name and language typed with a donation until it is paid. The
+	 * donor row is shared with that person's past gifts, so an unpaid form
+	 * must not change it.
+	 *
+	 * @param array<string, string> $details As for PSPGD_Repository::upsert_donor().
+	 */
+	public static function hold_donor_details( int $donation_id, array $details ): void {
+		set_transient( 'pspgd_donor_details_' . $donation_id, $details, 2 * DAY_IN_SECONDS );
+	}
+
+	private static function confirm_donor_details( object $donation ): void {
+		$key     = 'pspgd_donor_details_' . (int) $donation->id;
+		$details = get_transient( $key );
+		if ( ! is_array( $details ) ) {
+			return;
+		}
+
+		delete_transient( $key );
+
+		// Not if the donor was erased meanwhile: that would recreate them.
+		$donor = PSPGD_Repository::find_donor_by_email( (string) ( $details['email'] ?? '' ) );
+		if ( $donor && (int) $donor->id === (int) $donation->donor_id ) {
+			PSPGD_Repository::upsert_donor( $details );
 		}
 	}
 
@@ -223,13 +275,7 @@ final class PSPGD_Payments {
 	 * Everything that follows a donation becoming paid, wherever that
 	 * happened: the staff notification and the public hook.
 	 */
-	private static function after_paid( object $donation, string $reference ): void {
-		$paid         = clone $donation;
-		$paid->status = 'paid';
-		if ( '' !== $reference ) {
-			$paid->transaction_reference = $reference;
-		}
-
+	private static function after_paid( object $paid ): void {
 		PSPGD_Notifications::donation_received( $paid );
 
 		/**

@@ -21,6 +21,7 @@ $tests = array(
 	'timezone-test.php',
 	'payment-outcome-test.php',
 	'payments-test.php',
+	'late-outcome-test.php',
 	'form-validation-test.php',
 	'settings-save-test.php',
 	'lifecycle-test.php',

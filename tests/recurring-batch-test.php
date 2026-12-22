@@ -52,9 +52,18 @@ function pspg_charge_saved_card( string $bank_id, array $args ): array {
 	return array( 'ok' => false, 'error' => 'http_error' );
 }
 
+// Their presence is what tells the plugin the gateway is loaded.
+function pspg_create_payment( string $bank_id, array $args ): array {
+	return array();
+}
+
+function pspg_get_bank( string $bank_id ) {
+	return null;
+}
+
 function batch_reset(): void {
 	global $wpdb;
-	test_reset_options();
+	test_reset_options( array( 'pspgd_bank_id' => 'arca_acba' ) );
 	test_reset_transients();
 	test_reset_mail();
 	test_reset_cron();
@@ -118,6 +127,22 @@ function batch_due_reads(): int {
 
 run_tests(
 	array(
+		'nothing is charged while test mode is on or no gateway is ready' => static function (): void {
+			global $wpdb;
+			foreach ( array( array( 'pspgd_test_mode' => '1' ), array( 'pspgd_bank_id' => '' ) ) as $options ) {
+				batch_reset();
+				foreach ( $options as $name => $value ) {
+					update_option( $name, $value );
+				}
+				$wpdb->result_sets = array( batch_due( 1, 5 ) );
+
+				PSPGD_Recurring::process_due_subscriptions();
+
+				assert_same( 0, count( $GLOBALS['batch_charges'] ), 'No card is touched.' );
+				assert_same( 0, count( $wpdb->updates ), 'And the charges stay due.' );
+			}
+		},
+
 		'a run charges every due subscription, not just the first ten' => static function (): void {
 			global $wpdb;
 			batch_reset();

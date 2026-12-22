@@ -148,6 +148,12 @@ final class PSPGD_Recurring {
 	 * is scheduled a minute later instead of waiting for the next hour.
 	 */
 	public static function process_due_subscriptions(): void {
+		// Without the gateway every charge would look like a declined card, and
+		// test mode promises not to contact the bank. The charges stay due.
+		if ( ! PSPGD_PSPG::is_ready() || PSPGD_PSPG::donations_test_mode() ) {
+			return;
+		}
+
 		if ( ! self::acquire_lock() ) {
 			return;
 		}
@@ -242,7 +248,7 @@ final class PSPGD_Recurring {
 		if ( $donation_id <= 0 ) {
 			// No donation row means nothing was charged, so this is not a
 			// bank failure and must not count against the donor's card.
-			PSPGD_Repository::reschedule_subscription( (int) $subscription->id, self::retry_at( $failures ), false );
+			PSPGD_Repository::move_subscription_on( (int) $subscription->id, self::retry_at( $failures ) );
 			return false;
 		}
 
@@ -271,8 +277,9 @@ final class PSPGD_Recurring {
 			PSPGD_Payments::mark_failed( $donation_id );
 		}
 
+		$rescheduled = false;
 		if ( 'failed' === $outcome ) {
-			PSPGD_Repository::reschedule_subscription( (int) $subscription->id, self::retry_at( $failures ), false );
+			$rescheduled = PSPGD_Repository::reschedule_subscription( (int) $subscription->id, self::retry_at( $failures ), false );
 		} elseif ( 'paid' === $outcome ) {
 			PSPGD_Repository::reschedule_subscription( (int) $subscription->id, self::next_anniversary( $subscription ), true );
 		} else {
@@ -314,11 +321,34 @@ final class PSPGD_Recurring {
 			}
 		}
 
-		if ( 'failed' === $outcome ) {
+		// Not rescheduled means it was cancelled during the charge, so there is
+		// nothing left to retry or to tell the donor about.
+		if ( 'failed' === $outcome && $rescheduled ) {
 			self::handle_failed_charge( (int) $subscription->id );
 		}
 
 		return $paid;
+	}
+
+	/**
+	 * Bring the subscription up to date when a scheduled charge with no clear
+	 * outcome is settled later, by reconciliation or a late bank report.
+	 *
+	 * Only an active subscription: one still being charged is rescheduled by
+	 * charge_once(), and a cancelled one stays cancelled.
+	 */
+	public static function settle_late_charge( int $subscription_id, bool $paid ): void {
+		$subscription = PSPGD_Repository::find_subscription( $subscription_id );
+		if ( ! $subscription || 'active' !== (string) $subscription->status ) {
+			return;
+		}
+
+		$next        = $paid ? self::next_anniversary( $subscription ) : self::retry_at( (int) $subscription->failed_payment_count );
+		$rescheduled = PSPGD_Repository::reschedule_subscription( $subscription_id, $next, $paid, 'active' );
+
+		if ( ! $paid && $rescheduled ) {
+			self::handle_failed_charge( $subscription_id );
+		}
 	}
 
 	/**

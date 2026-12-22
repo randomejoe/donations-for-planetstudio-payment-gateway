@@ -245,11 +245,35 @@ final class PSPGD_Reconciliation {
 	 *
 	 * The claim in claim_due_subscription() is what stops two workers charging
 	 * the same card twice, but a fatal or a timeout leaves the row claimed and
-	 * therefore invisible to due_subscriptions() forever. next_payment_at is
-	 * left untouched, so a released subscription is simply due again.
+	 * therefore invisible to due_subscriptions() forever.
+	 *
+	 * If the attempt never created a donation, or its donation was declined,
+	 * nothing was taken and the subscription is simply due again. Otherwise
+	 * the card may have been charged, so the schedule moves on and the
+	 * donation is left for the bank to settle.
 	 */
 	private static function release_stuck_subscriptions(): void {
 		foreach ( PSPGD_Repository::stuck_subscriptions( self::ago( self::STUCK_CLAIM_AFTER ), self::BATCH ) as $subscription ) {
+			$donation = PSPGD_Repository::donation_for_claim( (int) $subscription->id, (string) $subscription->claimed_at );
+			if ( $donation && 'failed' !== (string) $donation->status ) {
+				$next     = PSPGD_Recurring::next_anniversary( $subscription );
+				$released = 'paid' === (string) $donation->status
+					? PSPGD_Repository::reschedule_subscription( (int) $subscription->id, $next, true )
+					: PSPGD_Repository::move_subscription_on( (int) $subscription->id, $next );
+				if ( ! $released ) {
+					continue;
+				}
+
+				PSPGD_PSPG::recover_order_link( $donation );
+				PSPGD_Repository::log_event(
+					'subscription',
+					(int) $subscription->id,
+					'recurring_claim_recovered',
+					sprintf( 'A charge attempt claimed at %1$s never reported an outcome and may have charged the card, so the schedule moved on to its next date. Donation #%2$d is left for the bank to settle.', (string) $subscription->claimed_at, (int) $donation->id )
+				);
+				continue;
+			}
+
 			if ( ! PSPGD_Repository::release_stuck_subscription( (int) $subscription->id ) ) {
 				continue;
 			}

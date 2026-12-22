@@ -17,7 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class PSPGD_Repository {
 
-	public static function upsert_donor( array $data ): int {
+	/**
+	 * @param bool $update_existing False to leave a known donor as they are: the
+	 *                              name on that row is shown beside their past
+	 *                              gifts, so an unpaid form must not change it.
+	 */
+	public static function upsert_donor( array $data, bool $update_existing = true ): int {
 		global $wpdb;
 
 		$email = sanitize_email( $data['email'] ?? '' );
@@ -40,7 +45,9 @@ final class PSPGD_Repository {
 		);
 
 		if ( $row ) {
-			$wpdb->update( $table, $payload, array( 'id' => (int) $row->id ) );
+			if ( $update_existing ) {
+				$wpdb->update( $table, $payload, array( 'id' => (int) $row->id ) );
+			}
 			return (int) $row->id;
 		}
 
@@ -238,13 +245,16 @@ final class PSPGD_Repository {
 		return (int) $wpdb->insert_id;
 	}
 
-	public static function activate_subscription( int $subscription_id, string $binding_id, string $next_payment_at ): void {
+	/** Only from pending, so a signup cancelled in the meantime stays cancelled. */
+	public static function activate_subscription( int $subscription_id, string $binding_id, string $next_payment_at ): bool {
 		global $wpdb;
-		$wpdb->update(
+		$updated = $wpdb->update(
 			$wpdb->prefix . 'pspgd_subscriptions',
 			array( 'binding_id' => sanitize_text_field( $binding_id ), 'status' => 'active', 'next_payment_at' => $next_payment_at, 'updated_at' => current_time( 'mysql' ) ),
-			array( 'id' => $subscription_id )
+			array( 'id' => $subscription_id, 'status' => 'pending' )
 		);
+
+		return 1 === (int) $updated;
 	}
 
 	/**
@@ -436,20 +446,27 @@ final class PSPGD_Repository {
 		return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE status = %s AND is_test = 0 AND next_payment_at <= %s ORDER BY next_payment_at ASC LIMIT %d', $table, 'active', $now, $limit ) );
 	}
 
-	public static function reschedule_subscription( int $subscription_id, string $next_payment_at, bool $success ): void {
+	/**
+	 * Record a charge's outcome and set the next date, only while the row is
+	 * still in $from: 'processing' for a charge that holds the claim, 'active'
+	 * for one settled later. A donation cancelled in the meantime stays so.
+	 *
+	 * @return bool Whether the subscription was rescheduled.
+	 */
+	public static function reschedule_subscription( int $subscription_id, string $next_payment_at, bool $success, string $from = 'processing' ): bool {
 		global $wpdb;
 		$table   = $wpdb->prefix . 'pspgd_subscriptions';
 		$payload = array( 'status' => 'active', 'next_payment_at' => $next_payment_at, 'claimed_at' => null, 'updated_at' => current_time( 'mysql' ) );
 		if ( $success ) {
 			$payload['last_payment_at']      = current_time( 'mysql' );
 			$payload['failed_payment_count'] = 0;
-			$wpdb->update( $table, $payload, array( 'id' => $subscription_id ) );
-			return;
+
+			return 1 === (int) $wpdb->update( $table, $payload, array( 'id' => $subscription_id, 'status' => $from ) );
 		}
 
 		// Use one SQL statement so consecutive failures are not reset to one and
 		// concurrent workers cannot lose an increment.
-		$wpdb->query(
+		return 1 === (int) $wpdb->query(
 			$wpdb->prepare(
 				'UPDATE %i
 				SET status = %s,
@@ -457,12 +474,13 @@ final class PSPGD_Repository {
 					updated_at = %s,
 					claimed_at = NULL,
 					failed_payment_count = failed_payment_count + 1
-				WHERE id = %d',
+				WHERE id = %d AND status = %s',
 				$table,
 				$payload['status'],
 				$payload['next_payment_at'],
 				$payload['updated_at'],
-				$subscription_id
+				$subscription_id,
+				$from
 			)
 		);
 	}
@@ -473,12 +491,13 @@ final class PSPGD_Repository {
 	 *
 	 * Counting it as a failure would schedule a retry against a card that
 	 * may already have paid; the donation it left behind stays pending, and
-	 * the reconciliation job settles it with the bank.
+	 * the reconciliation job settles it with the bank. Only while the row is
+	 * still claimed, so a donation cancelled during the charge stays cancelled.
 	 */
-	public static function move_subscription_on( int $subscription_id, string $next_payment_at ): void {
+	public static function move_subscription_on( int $subscription_id, string $next_payment_at ): bool {
 		global $wpdb;
 
-		$wpdb->update(
+		$updated = $wpdb->update(
 			$wpdb->prefix . 'pspgd_subscriptions',
 			array(
 				'status'          => 'active',
@@ -486,8 +505,30 @@ final class PSPGD_Repository {
 				'claimed_at'      => null,
 				'updated_at'      => current_time( 'mysql' ),
 			),
-			array( 'id' => $subscription_id )
+			array(
+				'id'     => $subscription_id,
+				'status' => 'processing',
+			)
 		);
+
+		return 1 === (int) $updated;
+	}
+
+	/** The donation an interrupted charge left behind, if it got as far as creating one. */
+	public static function donation_for_claim( int $subscription_id, string $claimed_at ): ?object {
+		global $wpdb;
+
+		$row = $wpdb->get_row(
+			$wpdb->prepare(
+				'SELECT * FROM %i WHERE subscription_id = %d AND type = %s AND created_at >= %s ORDER BY id DESC LIMIT 1',
+				$wpdb->prefix . 'pspgd_donations',
+				$subscription_id,
+				'recurring',
+				$claimed_at
+			)
+		);
+
+		return $row ?: null;
 	}
 
 	/**
@@ -841,20 +882,28 @@ final class PSPGD_Repository {
 
 	/**
 	 * @param array<string, string> $filters
+	 * @param int                   $before_id Only donations with a lower id, newest id
+	 *                                         first; 0 for the normal newest-first list.
 	 * @return object[]
 	 */
-	public static function list_donations( int $limit = 50, int $offset = 0, array $filters = array() ): array {
+	public static function list_donations( int $limit = 50, int $offset = 0, array $filters = array(), int $before_id = 0 ): array {
 		global $wpdb;
 
 		$where = self::donation_filter_sql( $filters );
+		$order = 'd.created_at DESC, d.id DESC';
+		if ( $before_id > 0 ) {
+			$where['sql']   .= ( '' === $where['sql'] ? 'WHERE ' : ' AND ' ) . 'd.id < %d';
+			$where['args'][] = $before_id;
+			$order           = 'd.id DESC';
+		}
 		$args  = array_merge(
 			array( $wpdb->prefix . 'pspgd_donations', $wpdb->prefix . 'pspgd_donors', $wpdb->posts ),
 			$where['args'],
 			array( $limit, $offset )
 		);
 
-		// The WHERE clause is assembled by donation_filter_sql() from fixed column
-		// names and placeholders only; its values are in $args, which the sniffs
+		// The WHERE and ORDER BY clauses are assembled from fixed column names
+		// and placeholders only; its values are in $args, which the sniffs
 		// cannot count.
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		return (array) $wpdb->get_results(
@@ -864,7 +913,7 @@ final class PSPGD_Repository {
 				LEFT JOIN %i donor ON donor.id = d.donor_id
 				LEFT JOIN %i campaign ON campaign.ID = d.campaign_id
 				{$where['sql']}
-				ORDER BY d.created_at DESC
+				ORDER BY {$order}
 				LIMIT %d OFFSET %d",
 				$args
 			)
@@ -891,21 +940,46 @@ final class PSPGD_Repository {
 
 	/**
 	 * Every donation matching the filters, read in batches so an export of a
-	 * large table cannot exhaust memory.
+	 * large table cannot exhaust memory. Paged by id rather than by offset, so
+	 * a donation arriving meanwhile cannot repeat or skip a row.
 	 *
 	 * @param array<string, string> $filters
 	 * @return Generator<object>
 	 */
 	public static function stream_donations( array $filters = array(), int $batch = 500 ): Generator {
-		$offset = 0;
+		$before_id = PHP_INT_MAX;
 
 		do {
-			$rows = self::list_donations( $batch, $offset, $filters );
+			$rows = self::list_donations( $batch, 0, $filters, $before_id );
 			foreach ( $rows as $row ) {
+				$before_id = (int) $row->id;
 				yield $row;
 			}
-			$offset += $batch;
 		} while ( count( $rows ) === $batch );
+	}
+
+	/**
+	 * Every currency money was received in or a campaign goal is set in.
+	 *
+	 * @return string[]
+	 */
+	public static function currencies_in_use(): array {
+		global $wpdb;
+
+		return array_map(
+			'strval',
+			(array) $wpdb->get_col(
+				$wpdb->prepare(
+					'SELECT DISTINCT currency FROM %i WHERE status = %s AND is_test = 0
+					UNION
+					SELECT DISTINCT meta_value FROM %i WHERE meta_key = %s',
+					$wpdb->prefix . 'pspgd_donations',
+					'paid',
+					$wpdb->postmeta,
+					'_pspgd_campaign_goal_currency'
+				)
+			)
+		);
 	}
 
 	/**
@@ -952,7 +1026,7 @@ final class PSPGD_Repository {
 				LEFT JOIN %i donor ON donor.id = s.donor_id
 				LEFT JOIN %i campaign ON campaign.ID = s.campaign_id
 				WHERE s.status <> %s
-				ORDER BY s.created_at DESC
+				ORDER BY s.created_at DESC, s.id DESC
 				LIMIT %d OFFSET %d',
 				$wpdb->prefix . 'pspgd_subscriptions',
 				$wpdb->prefix . 'pspgd_donors',

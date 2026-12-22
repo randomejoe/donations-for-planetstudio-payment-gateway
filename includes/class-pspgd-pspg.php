@@ -384,15 +384,16 @@ final class PSPGD_PSPG {
 	 * order the bank registered but never took money for (a binding charge
 	 * has nobody at a keyboard to finish it), and for a request that never
 	 * reached the point of charging. 'unknown' when the bank may or may not
-	 * have charged -- the request timed out, or the status is one this
-	 * plugin cannot read as either -- because treating that as a failure
+	 * have charged -- the request timed out, the bank or a proxy in front of
+	 * it answered with an HTTP error, or the status is one this plugin
+	 * cannot read as either -- because treating that as a failure
 	 * would schedule a retry against a card that may already have paid.
 	 *
 	 * @return string 'paid', 'failed' or 'unknown'.
 	 */
 	public static function charge_outcome( array $result ): string {
 		if ( empty( $result['ok'] ) ) {
-			return 'http_error' === (string) ( $result['error'] ?? '' ) ? 'unknown' : 'failed';
+			return in_array( (string) ( $result['error'] ?? '' ), array( 'http_error', 'http_status', 'bank_http_error' ), true ) ? 'unknown' : 'failed';
 		}
 
 		$status = self::normalize_status( $result );
@@ -565,7 +566,12 @@ final class PSPGD_PSPG {
 		if ( '' === $order_id ) {
 			$order_id = self::get_stored_bank_order_id( (int) $donation->pspg_order_id );
 		}
-		if ( '' === $order_id ) {
+
+		$bank_id = '' !== (string) ( $donation->bank_id ?? '' ) ? (string) $donation->bank_id : self::bank_id();
+
+		// A charge that timed out leaves no bank order id. PSPG's ArCa adapter
+		// can look the order up by its order number instead; other banks cannot.
+		if ( '' === $order_id && ! self::is_arca_network( $bank_id ) ) {
 			return array(
 				'ok'      => false,
 				'status'  => 'pending',
@@ -575,9 +581,11 @@ final class PSPGD_PSPG {
 
 		$args = array(
 			'pspg_order_id' => (int) $donation->pspg_order_id,
-			'orderId'       => $order_id,
 			'currency'      => $donation->currency,
 		);
+		if ( '' !== $order_id ) {
+			$args['orderId'] = $order_id;
+		}
 
 		// A scheduled charge was made under the bank's saved-card (binding)
 		// merchant, so its status is asked under the same one. Everything a
@@ -587,9 +595,8 @@ final class PSPGD_PSPG {
 			$args['is_binding'] = 1;
 		}
 
-		$bank_id = '' !== (string) ( $donation->bank_id ?? '' ) ? (string) $donation->bank_id : self::bank_id();
-		$result  = pspg_sync_status( $bank_id, $args );
-		$result  = is_array( $result ) ? $result : array();
+		$result = pspg_sync_status( $bank_id, $args );
+		$result = is_array( $result ) ? $result : array();
 
 		PSPGD_Repository::log_event( 'donation', (int) $donation->id, 'reconcile_sync', 'Pending payment re-checked with the bank.', $result );
 		self::handle_confirmed_payment(
@@ -669,6 +676,27 @@ final class PSPGD_PSPG {
 
 	private static function return_token( int $donation_id ): string {
 		return hash_hmac( 'sha256', 'pspgd_donation_return|' . $donation_id, wp_salt( 'auth' ) );
+	}
+
+	/**
+	 * Link a donation to its PSPG order when the request that created the
+	 * order died before the link was saved, so the bank can be asked about it.
+	 */
+	public static function recover_order_link( object $donation ): void {
+		if ( ! empty( $donation->pspg_order_id ) || ! function_exists( 'pspg_core' ) || ! pspg_core() || ! method_exists( pspg_core(), 'orders' ) ) {
+			return;
+		}
+
+		$orders = pspg_core()->orders();
+		if ( ! $orders || ! method_exists( $orders, 'get_latest_by_source' ) ) {
+			return;
+		}
+
+		$row      = $orders->get_latest_by_source( 'pspgd_donations', (string) $donation->id );
+		$order_id = is_array( $row ) ? (int) ( $row['orderNumber'] ?? 0 ) : 0;
+		if ( $order_id > 0 ) {
+			PSPGD_Repository::attach_pspg_order( (int) $donation->id, $order_id, (string) ( $row['orderId'] ?? '' ) );
+		}
 	}
 
 	private static function get_stored_bank_order_id( int $pspg_order_id ): string {

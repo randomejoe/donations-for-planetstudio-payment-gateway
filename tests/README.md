@@ -20,7 +20,8 @@ carries another organisation's name or design.
 
 `payments-test.php` covers the donation lifecycle in `PSPGD_Payments`,
 that a test-mode payment takes the same path as one the bank confirms, and
-that no other class changes a donation status.
+that no other class changes a donation status. `late-outcome-test.php` covers
+charges that were interrupted, settled late or cancelled meanwhile.
 
 `form-validation-test.php` covers every refusal the donation form can give
 before anything is written, and `settings-save-test.php` what each field of

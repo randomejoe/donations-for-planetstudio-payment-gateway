@@ -16,15 +16,37 @@ final class PSPGD_Subscriptions {
 		add_action( 'admin_post_pspgd_donation_cancel', array( __CLASS__, 'handle_cancel' ) );
 	}
 
-	public static function activate( object $subscription, string $binding_id ): void {
+	/** @return bool False when it had been cancelled, so only the first payment was taken. */
+	public static function activate( object $subscription, string $binding_id ): bool {
 		if ( 'active' === $subscription->status ) {
-			return;
+			return true;
 		}
 
 		$next_payment_at = PSPGD_Recurring::next_anniversary( $subscription );
-		PSPGD_Repository::activate_subscription( (int) $subscription->id, $binding_id, $next_payment_at );
+		if ( ! PSPGD_Repository::activate_subscription( (int) $subscription->id, $binding_id, $next_payment_at ) ) {
+			// Cancelled before the first payment arrived: it stays cancelled, and
+			// the card the bank has just saved is released.
+			$released             = clone $subscription;
+			$released->binding_id = $binding_id;
+			PSPGD_Repository::log_event(
+				'subscription',
+				(int) $subscription->id,
+				'recurring_activation_skipped',
+				'The first payment arrived after this recurring donation was cancelled, so it was not switched on and the bank was asked to release the card.',
+				PSPGD_PSPG::unbind_subscription( $released )
+			);
+
+			return false;
+		}
 
 		PSPGD_Emails::notify_recurring_activated( $subscription, $next_payment_at );
+
+		return true;
+	}
+
+	/** 'processing' is a charge in progress, not something the donor did, so it can be cancelled too. */
+	private static function is_cancellable( object $subscription ): bool {
+		return in_array( (string) $subscription->status, array( 'active', 'processing' ), true );
 	}
 
 	public static function render_cancel_confirmation(): void {
@@ -35,7 +57,7 @@ final class PSPGD_Subscriptions {
 		$subscription = PSPGD_Repository::find_subscription( absint( $_GET['pspgd_cancel'] ) );
 		$token        = sanitize_text_field( wp_unslash( $_GET['token'] ) );
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
-		if ( ! PSPGD_Cancel_Links::is_valid( $subscription, $token ) || 'active' !== $subscription->status ) {
+		if ( ! PSPGD_Cancel_Links::is_valid( $subscription, $token ) || ! self::is_cancellable( $subscription ) ) {
 			wp_die( esc_html__( 'This cancellation link is invalid or has already been used.', 'joedavtian-donations-for-planetstudio-payment-gateway' ), 404 );
 		}
 		wp_die(
@@ -55,7 +77,7 @@ final class PSPGD_Subscriptions {
 		// The cancel link is now stable for the life of the subscription, so
 		// the status is what makes cancelling single-use: a second submission
 		// must not unbind the card again or send a second confirmation.
-		if ( 'active' !== $subscription->status ) {
+		if ( ! self::is_cancellable( $subscription ) ) {
 			wp_die( esc_html__( 'This recurring donation has already been cancelled.', 'joedavtian-donations-for-planetstudio-payment-gateway' ), 200 );
 		}
 

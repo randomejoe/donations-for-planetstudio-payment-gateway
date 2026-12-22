@@ -184,6 +184,7 @@ run_tests(
 			global $wpdb;
 			payments_reset();
 			$wpdb->update_result = 0;
+			$wpdb->query_result  = 0;
 			$wpdb->rows          = array( payments_donation( array( 'status' => 'paid' ) ), payments_donor() );
 
 			payments_pay_in_test_mode();

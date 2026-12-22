@@ -254,6 +254,7 @@ run_tests(
 			receipt_reset();
 			$wpdb->rows = array(
 				receipt_donation(),
+				receipt_subscription(), // Read to bring its schedule up to date.
 				receipt_donor(),
 				receipt_subscription(),
 			);
