@@ -125,7 +125,8 @@ final class PSPGD_Privacy {
 		}
 
 		foreach ( PSPGD_Repository::subscriptions_for_donor( (int) $donor->id ) as $subscription ) {
-			if ( 'active' === $subscription->status ) {
+			// 'processing' is an active one whose charge is under way.
+			if ( in_array( (string) $subscription->status, array( 'active', 'processing' ), true ) ) {
 				$response['items_retained'] = true;
 				$response['messages'][]     = __( 'This donor has a recurring donation that is still active. Cancel it first -- erasing the record would leave a saved card being charged with no way to contact them about it.', 'joedavtian-donations-for-planetstudio-payment-gateway' );
 

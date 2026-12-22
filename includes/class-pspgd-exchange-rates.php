@@ -288,12 +288,37 @@ final class PSPGD_Exchange_Rates {
 
 	/**
 	 * Every currency a figure may need converting from or to: the ones
-	 * offered on the form, plus the goal currency.
+	 * offered on the form, the goal currency, and any a campaign already
+	 * collected in or has its goal in.
 	 *
 	 * @return string[]
 	 */
 	private static function supported_currencies(): array {
-		return array_values( array_unique( array_merge( PSPGD_PSPG::allowed_currencies(), array( PSPGD_Settings::goal_currency() ) ) ) );
+		return array_values( array_unique( array_merge( PSPGD_PSPG::allowed_currencies(), array( PSPGD_Settings::goal_currency() ), self::currencies_in_use() ) ) );
+	}
+
+	/**
+	 * Kept for an hour, because this is asked on every request. Not looked up
+	 * at all on a site that has not opted in to exchange rates.
+	 *
+	 * @return string[]
+	 */
+	private static function currencies_in_use(): array {
+		if ( ! PSPGD_Settings::exchange_rates() ) {
+			return array();
+		}
+
+		$currencies = get_transient( 'pspgd_currencies_in_use' );
+		if ( ! is_array( $currencies ) ) {
+			$currencies = array_values( array_filter( PSPGD_Repository::currencies_in_use(), array( __CLASS__, 'is_currency_code' ) ) );
+			set_transient( 'pspgd_currencies_in_use', $currencies, HOUR_IN_SECONDS );
+		}
+
+		return $currencies;
+	}
+
+	private static function is_currency_code( string $value ): bool {
+		return 1 === preg_match( '/^[A-Z]{3}$/', $value );
 	}
 
 	private static function rate_to_pivot( string $currency ): float {

@@ -35,6 +35,11 @@ final class PSPGD_Admin {
 			return;
 		}
 
+		if ( PSPGD_Installer::needs_upgrade() ) {
+			$message = __( 'The donation tables could not be created or updated in the database, so donations cannot be recorded. Check that the database user may create and alter tables. The plugin tries again every ten minutes.', 'joedavtian-donations-for-planetstudio-payment-gateway' );
+			echo '<div class="notice notice-error"><p>' . esc_html( $message ) . '</p></div>';
+		}
+
 		$missing = PSPGD_PSPG::missing_pspg_parts();
 		if ( $missing ) {
 			$message = sprintf(

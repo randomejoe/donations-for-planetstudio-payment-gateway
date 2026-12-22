@@ -89,14 +89,14 @@ final class PSPGD_Admin_Form_Settings {
 						<th scope="row"><?php esc_html_e( 'Exchange rates', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></th>
 						<td>
 							<label><input type="checkbox" name="exchange_rates" value="1" <?php checked( PSPGD_Settings::exchange_rates() ); ?>> <?php esc_html_e( 'Combine currencies with daily exchange rates', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></label>
-							<p class="description"><?php esc_html_e( 'When ticked and you offer more than one currency, campaign progress bars convert every donation into the goal currency. Once a day your site downloads public exchange rates from the free currency-api project; no donor, donation or site data is sent. See External services in the readme for details. Left unticked, nothing is downloaded and campaigns show each currency separately.', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></p>
+							<p class="description"><?php esc_html_e( 'When ticked and more than one currency is offered or already in use, campaign progress bars convert every donation into the goal currency. Once a day your site downloads public exchange rates from the free currency-api project; no donor, donation or site data is sent. See External services in the readme for details. Left unticked, nothing is downloaded and campaigns show each currency separately.', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></p>
 						</td>
 					</tr>
 				</table>
 
 				<h2><?php esc_html_e( 'Payment testing', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></h2>
 				<label><input type="checkbox" name="test_mode" value="1" <?php checked( $test_mode ); ?>> <strong><?php esc_html_e( 'Enable test mode', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></strong></label>
-				<p class="description"><?php esc_html_e( 'Test mode does not contact the bank. Donations are immediately recorded as paid, marked Test, and left out of every total; recurring schedules receive a simulated saved card that is never charged.', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Test mode does not contact the bank. Donations are immediately recorded as paid, marked Test, and left out of every total; recurring schedules receive a simulated saved card that is never charged. Existing recurring donations are paused while it is on; any that came due are charged after you switch it off.', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></p>
 
 				<h2><?php esc_html_e( 'Donation frequency', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></h2>
 				<label><input type="checkbox" name="recurring_enabled" value="1" <?php checked( $recurring_enabled ); ?>> <strong><?php esc_html_e( 'Offer recurring donations', 'joedavtian-donations-for-planetstudio-payment-gateway' ); ?></strong></label>

@@ -12,6 +12,8 @@
  */
 
 require_once __DIR__ . '/bootstrap.php';
+require_once dirname( __DIR__ ) . '/includes/class-pspgd-installer.php';
+define( 'PSPGD_DB_VERSION', '2' );
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-pspg.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-payments.php';
 require_once dirname( __DIR__ ) . '/includes/class-pspgd-capability.php';
@@ -144,6 +146,10 @@ run_tests(
 		'a complete PSPG has nothing missing and no notice' => static function (): void {
 			compat_load_complete_pspg();
 			update_option( 'pspgd_test_mode', '1' );
+
+			delete_option( 'pspgd_db_version' );
+			assert_contains( 'tables could not be created', compat_notice(), 'Tables the database refused are reported.' );
+			update_option( 'pspgd_db_version', PSPGD_DB_VERSION );
 
 			assert_same( array(), PSPGD_PSPG::missing_pspg_parts(), 'Everything this plugin calls is present.' );
 			assert_same( '', compat_notice(), 'Nothing to report in test mode.' );

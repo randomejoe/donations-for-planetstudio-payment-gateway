@@ -366,14 +366,101 @@ it_run(
 			$next = it_ago( -3 * DAY_IN_SECONDS );
 
 			PSPGD_Repository::reschedule_subscription( $id, $next, false );
+			it_set( 'subscriptions', $id, array( 'status' => 'processing' ) );
 			PSPGD_Repository::reschedule_subscription( $id, $next, false );
 			$row = it_row( 'subscriptions', $id );
 			it_same( array( '2', 'active', null, $next ), array( (string) $row->failed_payment_count, $row->status, $row->claimed_at, $row->next_payment_at ), 'Two failures are two, and the row is released for the retry.' );
 
+			it_set( 'subscriptions', $id, array( 'status' => 'processing' ) );
 			PSPGD_Repository::reschedule_subscription( $id, $next, true );
 			$row = it_row( 'subscriptions', $id );
 			it_same( '0', (string) $row->failed_payment_count, 'A successful charge clears the failures.' );
 			it_true( null !== $row->last_payment_at, 'And records when it was paid.' );
+		},
+
+		'a cancelled subscription is not brought back by a charge or a late signup' => static function (): void {
+			$id   = it_subscription( array( 'status' => 'cancelled' ) );
+			$next = it_ago( -DAY_IN_SECONDS );
+
+			it_false( PSPGD_Repository::reschedule_subscription( $id, $next, true ), 'Not by a paid charge.' );
+			it_false( PSPGD_Repository::reschedule_subscription( $id, $next, false ), 'Nor a declined one.' );
+			it_false( PSPGD_Repository::move_subscription_on( $id, $next ), 'Nor one with no outcome.' );
+			it_false( PSPGD_Repository::activate_subscription( $id, 'binding', $next ), 'Nor by a first payment that arrives late.' );
+			it_same( 'cancelled', it_row( 'subscriptions', $id )->status, 'Still cancelled.' );
+		},
+
+		'an interrupted charge moves the schedule on when it may have taken money' => static function (): void {
+			$old   = it_ago( 2 * HOUR_IN_SECONDS );
+			$stuck = array( 'status' => 'processing', 'claimed_at' => $old, 'next_payment_at' => $old );
+			$maybe = it_subscription( $stuck );
+			$none  = it_subscription( $stuck );
+			it_donation( array( 'type' => 'recurring', 'subscription_id' => $maybe, 'created_at' => $old ) );
+			it_donation( array( 'type' => 'recurring', 'subscription_id' => $none, 'created_at' => it_ago( 40 * DAY_IN_SECONDS ), 'status' => 'paid' ) );
+
+			PSPGD_Reconciliation::run();
+
+			it_true( it_row( 'subscriptions', $maybe )->next_payment_at > current_time( 'mysql' ), 'Not due again.' );
+			it_same( $old, it_row( 'subscriptions', $none )->next_payment_at, 'An older donation says nothing about this charge.' );
+			it_same( 'active', it_row( 'subscriptions', $none )->status, 'So it is due again.' );
+		},
+
+		'an unpaid form does not rename a known donor' => static function (): void {
+			$id = it_donor( 'Ani', 'Test' );
+			$details = array( 'first_name' => 'Rude', 'last_name' => 'Word', 'email' => 'anitest@example.invalid', 'language' => 'en' );
+			it_same( $id, PSPGD_Repository::upsert_donor( $details, false ), 'The same donor.' );
+			it_same( 'Ani', it_row( 'donors', $id )->first_name, 'With the same name.' );
+
+			$donation = it_donation( array( 'donor_id' => $id ) );
+			PSPGD_Payments::hold_donor_details( $donation, $details );
+			PSPGD_Payments::apply_report( it_row( 'donations', $donation ), array( 'status' => 'paid', 'reference' => 'ref' ) );
+			it_same( 'Rude', it_row( 'donors', $id )->first_name, 'Until it is paid.' );
+		},
+
+		'a late paid report is booked on an abandoned donation' => static function (): void {
+			$id = it_donation( array( 'status' => 'abandoned' ) );
+			PSPGD_Payments::apply_report( it_row( 'donations', $id ), array( 'status' => 'paid', 'reference' => '600123456789' ) );
+			it_same( array( 'paid', '600123456789' ), array( it_row( 'donations', $id )->status, it_row( 'donations', $id )->transaction_reference ), 'Paid.' );
+			it_true( false !== strpos( (string) wp_json_encode( $GLOBALS['it_mail'] ), '600123456789' ), 'And receipted with the reference.' );
+		},
+
+		'currencies in use come from paid donations and campaign goals' => static function (): void {
+			it_donation( array( 'status' => 'paid', 'currency' => 'GEL' ) );
+			it_donation( array( 'status' => 'failed', 'currency' => 'CHF' ) );
+			update_post_meta( 999999, '_pspgd_campaign_goal_currency', 'GBP' );
+			$used = PSPGD_Repository::currencies_in_use();
+			it_true( in_array( 'GEL', $used, true ) && in_array( 'GBP', $used, true ), 'Both kinds.' );
+			it_false( in_array( 'CHF', $used, true ), 'Not money that never came.' );
+		},
+
+		'an export keeps donations made in the same second apart' => static function (): void {
+			for ( $i = 0; $i < 5; $i++ ) {
+				it_donation( array( 'created_at' => '2026-04-01 00:00:00' ) );
+			}
+			$ids = it_ids( iterator_to_array( PSPGD_Repository::stream_donations( array(), 2 ), false ) );
+			it_same( 5, count( array_unique( $ids ) ), 'Each exactly once.' );
+			it_same( 5, count( $ids ), 'None repeated.' );
+		},
+
+		'saving a funded campaign reopens it only when its terms change' => static function (): void {
+			$id = wp_insert_post( array( 'post_type' => 'pspgd_campaign', 'post_status' => 'publish', 'post_title' => 'IT campaign' ) );
+			foreach ( array( '_pspgd_campaign_goal' => 1000, '_pspgd_campaign_close_at_goal' => '1', '_pspgd_campaign_goal_currency' => 'AMD', '_pspgd_campaign_closed_reason' => 'goal_reached' ) as $key => $value ) {
+				update_post_meta( $id, $key, $value );
+			}
+			wp_set_current_user( (int) get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0] );
+			$_POST = array( 'pspgd_campaign_nonce' => wp_create_nonce( 'pspgd_campaign_save' ), 'pspgd_campaign_goal' => '1000', 'pspgd_campaign_close_at_goal' => '1' );
+
+			PSPGD_Campaigns::save_campaign( $id );
+			it_false( PSPGD_Campaigns::is_open( $id ), 'The same terms leave it closed.' );
+
+			$_POST['pspgd_campaign_goal'] = '2000';
+			PSPGD_Campaigns::save_campaign( $id );
+			$_POST = array();
+			it_true( PSPGD_Campaigns::is_open( $id ), 'A higher goal reopens it.' );
+
+			it_donation( array( 'campaign_id' => $id, 'status' => 'paid', 'currency' => 'USD' ) );
+			ob_start();
+			PSPGD_Campaigns::render_status_box( get_post( $id ) );
+			it_true( false !== strpos( (string) ob_get_clean(), '2,000 AMD' ), 'The goal is shown in its own currency.' );
 		},
 
 		'a cancelled subscription has no next payment date' => static function (): void {

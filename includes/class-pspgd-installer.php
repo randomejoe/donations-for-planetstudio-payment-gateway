@@ -5,6 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class PSPGD_Installer {
 
+	/** Set while the last attempt to create the tables is too recent to repeat. */
+	private const RETRY_KEY = 'pspgd_install_retry';
+
 	/**
 	 * Every scheduled event this plugin creates. Deactivation and
 	 * uninstall both clear exactly this list, so a job added later is
@@ -198,6 +201,11 @@ final class PSPGD_Installer {
 		return array_map( 'intval', get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) );
 	}
 
+	/** Whether the tables are not (yet) what this version needs. */
+	public static function needs_upgrade(): bool {
+		return PSPGD_DB_VERSION !== (string) get_option( 'pspgd_db_version', '' );
+	}
+
 	/**
 	 * Bring the tables up to date after an update.
 	 *
@@ -207,7 +215,7 @@ final class PSPGD_Installer {
 	 * autoloaded, so the check costs nothing once it matches.
 	 */
 	public static function maybe_upgrade(): void {
-		if ( PSPGD_DB_VERSION === (string) get_option( 'pspgd_db_version', '' ) ) {
+		if ( ! self::needs_upgrade() || get_transient( self::RETRY_KEY ) ) {
 			return;
 		}
 
@@ -225,9 +233,9 @@ final class PSPGD_Installer {
 		$donations       = $wpdb->prefix . 'pspgd_donations';
 		$subscriptions   = $wpdb->prefix . 'pspgd_subscriptions';
 		$events          = $wpdb->prefix . 'pspgd_events';
+		$schema          = array();
 
-		dbDelta(
-			"CREATE TABLE {$donors} (
+		$schema[] = "CREATE TABLE {$donors} (
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 				first_name varchar(100) NOT NULL DEFAULT '',
 				last_name varchar(100) NOT NULL DEFAULT '',
@@ -237,11 +245,9 @@ final class PSPGD_Installer {
 				updated_at datetime NOT NULL,
 				PRIMARY KEY  (id),
 				KEY email (email)
-			) {$charset_collate};"
-		);
+			) {$charset_collate};";
 
-		dbDelta(
-			"CREATE TABLE {$donations} (
+		$schema[] = "CREATE TABLE {$donations} (
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 				donor_id bigint(20) unsigned NOT NULL DEFAULT 0,
 				subscription_id bigint(20) unsigned NOT NULL DEFAULT 0,
@@ -269,11 +275,9 @@ final class PSPGD_Installer {
 				KEY status_created (status,created_at),
 				KEY currency (currency),
 				KEY is_test (is_test)
-			) {$charset_collate};"
-		);
+			) {$charset_collate};";
 
-		dbDelta(
-			"CREATE TABLE {$subscriptions} (
+		$schema[] = "CREATE TABLE {$subscriptions} (
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 				donor_id bigint(20) unsigned NOT NULL DEFAULT 0,
 				campaign_id bigint(20) unsigned NOT NULL DEFAULT 0,
@@ -299,11 +303,9 @@ final class PSPGD_Installer {
 				KEY donor_id (donor_id),
 				KEY campaign_id (campaign_id),
 				KEY status_next_payment (status,next_payment_at)
-			) {$charset_collate};"
-		);
+			) {$charset_collate};";
 
-		dbDelta(
-			"CREATE TABLE {$events} (
+		$schema[] = "CREATE TABLE {$events} (
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 				object_type varchar(40) NOT NULL DEFAULT '',
 				object_id bigint(20) unsigned NOT NULL DEFAULT 0,
@@ -315,8 +317,18 @@ final class PSPGD_Installer {
 				KEY object_lookup (object_type,object_id),
 				KEY event_type (event_type),
 				KEY created_at (created_at)
-			) {$charset_collate};"
-		);
+			) {$charset_collate};";
+
+		dbDelta( $schema );
+
+		// dbDelta() does not say when the database refused a statement, so ask
+		// what is still missing. The version is saved only once nothing is;
+		// until then maybe_upgrade() keeps trying and an admin notice says so.
+		$missing = preg_grep( '/^(Created table|Added column) /', dbDelta( $schema, false ) );
+		if ( $missing ) {
+			set_transient( self::RETRY_KEY, 1, 10 * MINUTE_IN_SECONDS );
+			return;
+		}
 
 		update_option( 'pspgd_db_version', PSPGD_DB_VERSION, true );
 	}

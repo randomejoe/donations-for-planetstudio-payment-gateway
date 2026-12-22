@@ -146,8 +146,8 @@ final class PSPGD_Campaigns {
 			<?php if ( empty( $progress['by_currency'] ) ) : ?>
 				<?php echo esc_html( PSPGD_I18n::format_amount( 0.0, $currency ) ); ?>
 			<?php else : ?>
-				<?php foreach ( $progress['by_currency'] as $currency => $totals ) : ?>
-					<?php echo esc_html( PSPGD_I18n::format_amount( (float) $totals['total'], (string) $currency ) ); ?><br>
+				<?php foreach ( $progress['by_currency'] as $paid_currency => $totals ) : ?>
+					<?php echo esc_html( PSPGD_I18n::format_amount( (float) $totals['total'], (string) $paid_currency ) ); ?><br>
 				<?php endforeach; ?>
 			<?php endif; ?>
 		</p>
@@ -197,8 +197,16 @@ final class PSPGD_Campaigns {
 		// currency is changed later.
 		$currency = self::goal_currency( $post_id );
 
+		// Only a change of terms may reopen it. Any other edit would let
+		// today's exchange rate decide.
+		$terms_changed = (float) get_post_meta( $post_id, '_pspgd_campaign_goal', true ) !== (float) $goal
+			|| (string) get_post_meta( $post_id, '_pspgd_campaign_deadline', true ) !== $deadline
+			|| self::closes_at_goal( $post_id ) !== $close_at_goal;
+
 		self::sync_meta_across_translations( $post_id, $group_id, $goal, $deadline, $currency, $close_at_goal );
-		self::reopen_if_settings_allow( $post_id );
+		if ( $terms_changed ) {
+			self::reopen_if_settings_allow( $post_id );
+		}
 	}
 
 	/**
