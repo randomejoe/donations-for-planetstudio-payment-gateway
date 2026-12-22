@@ -76,13 +76,17 @@
 			var typed = customAmount.value !== '';
 
 			amountButtons.innerHTML = '';
+			// Nor may the old currency's number stay behind the new one.
+			if ( ! typed ) {
+				amountInput.value = '';
+			}
 			amounts.forEach( function ( amount, index ) {
 				var button = document.createElement( 'button' );
 				button.type = 'button';
 				button.textContent = formatAmount( amount, currency );
 				button.dataset.amount = amount;
 				button.className = 'pspgd-donation-form__amount-button';
-				if ( index === 1 && ! typed ) {
+				if ( index === Math.min( 1, amounts.length - 1 ) && ! typed ) {
 					button.classList.add( 'is-selected' );
 					amountInput.value = amount;
 				}
@@ -108,12 +112,9 @@
 			var minimum = Number( minimums[ currency ] || 0 );
 			var maximum = Number( maximums[ currency ] || 0 );
 
-			if ( minimum > 0 ) {
-				customAmount.min = minimum;
-			}
-			if ( maximum > 0 ) {
-				customAmount.max = maximum;
-			}
+			customAmount.min = minimum > 0 ? minimum : '';
+			customAmount.max = maximum > 0 ? maximum : '';
+			customAmount.step = zeroDecimal.indexOf( currency ) !== -1 ? '1' : '0.01';
 		}
 
 		function amountProblem() {
@@ -212,6 +213,12 @@
 					customAmount.setCustomValidity( problem );
 					customAmount.reportValidity();
 					customAmount.setCustomValidity( '' );
+					return false;
+				}
+				// Said here: once this step is hidden, the browser would block
+				// the submission without being able to show why.
+				if ( ! customAmount.checkValidity() ) {
+					customAmount.reportValidity();
 					return false;
 				}
 			}
@@ -384,11 +391,13 @@
 
 			var bust = ( labels.tokenEndpoint || '' ).indexOf( '?' ) === -1 ? '?' : '&';
 
-			return request( labels.tokenEndpoint + bust + '_=' + Date.now() )
+			// admin-ajax first: it knows a logged-in visitor. The REST route
+			// treats everyone as logged out without a nonce of its own, so its
+			// token is refused for them; it is the fallback for sites that
+			// close admin-ajax to visitors.
+			return request( labels.ajaxEndpoint + '?action=pspgd_donation_token&_=' + Date.now() )
 				.catch( function () {
-					// Some sites close the REST API to anonymous visitors.
-					// admin-ajax is never cached and always reachable.
-					return request( labels.ajaxEndpoint + '?action=pspgd_donation_token&_=' + Date.now() );
+					return request( labels.tokenEndpoint + bust + '_=' + Date.now() );
 				} )
 				.then( function ( data ) {
 					if ( ! apply( data ) ) {

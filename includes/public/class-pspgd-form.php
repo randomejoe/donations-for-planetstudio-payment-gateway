@@ -369,14 +369,13 @@ final class PSPGD_Form {
 			self::fail( self::translate( 'error_rate_limit', 'Too many donation attempts from this connection. Please wait a few minutes and try again.', $language ) );
 		}
 
-		$donor_id = PSPGD_Repository::upsert_donor(
-			array(
-				'first_name' => $first_name,
-				'last_name'  => $last_name,
-				'email'      => $email,
-				'language'   => $language,
-			)
+		$donor    = array(
+			'first_name' => $first_name,
+			'last_name'  => $last_name,
+			'email'      => $email,
+			'language'   => $language,
 		);
+		$donor_id = PSPGD_Repository::upsert_donor( $donor, false );
 
 		if ( $donor_id <= 0 ) {
 			self::fail( self::translate( 'error_email', 'Please enter a valid email address so we can send your receipt.', $language ) );
@@ -428,6 +427,8 @@ final class PSPGD_Form {
 			self::fail( self::translate( 'error_start', 'We could not start your donation. Please try again in a moment.', $language ) );
 		}
 
+		PSPGD_Payments::hold_donor_details( $donation_id, $donor );
+
 		if ( PSPGD_Settings::newsletter_optin() && ! empty( $_POST['mc4wp-subscribe'] ) ) {
 			/**
 			 * Fires when a donor ticks the newsletter box, for a newsletter or
@@ -459,6 +460,13 @@ final class PSPGD_Form {
 				'subscription_id' => $subscription_id,
 			)
 		);
+
+		// Wallets (Idram, Telcell) take the donor by a posted form, not a link.
+		$bank_form = self::extract_bank_form( $result );
+		if ( ! empty( $result['ok'] ) && $bank_form ) {
+			self::render_bank_form( $bank_form, $language );
+			exit;
+		}
 
 		$redirect_url = self::extract_redirect_url( $result );
 		if ( ! empty( $result['ok'] ) && $redirect_url ) {
@@ -495,8 +503,8 @@ final class PSPGD_Form {
 			);
 		};
 
-		$amount        = self::normalize_amount( sanitize_text_field( $field( 'amount' ) ) );
 		$currency      = strtoupper( sanitize_text_field( $field( 'currency' ) ) );
+		$amount        = self::normalize_amount( sanitize_text_field( $field( 'amount' ) ), $currency );
 		$bank_id       = PSPGD_PSPG::bank_id();
 		$donation_type = sanitize_key( isset( $post['donation_type'] ) ? $field( 'donation_type' ) : 'one_time' );
 		$campaign_id   = absint( $field( 'campaign_id' ) );
@@ -554,7 +562,7 @@ final class PSPGD_Form {
 			return $refuse( 'error_frequency', self::translate( 'error_frequency', 'Please choose a donation frequency.', $language ) );
 		}
 
-		if ( 'one_time' !== $donation_type && ( ! self::recurring_enabled() || ( ! $test_mode && ! PSPGD_PSPG::bank_supports_recurring( $bank_id ) ) ) ) {
+		if ( 'one_time' !== $donation_type && ! self::recurring_enabled() ) {
 			return $refuse( 'error_recurring', self::translate( 'error_recurring', 'Recurring donations are not available right now. Please choose a one-time donation.', $language ) );
 		}
 
@@ -782,7 +790,8 @@ final class PSPGD_Form {
 	 */
 	private static function fail( string $message ): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Only echoes the donor's own values back to them; nothing is acted on.
-		$token = wp_generate_password( 20, false, false );
+		// Lowercase, because returned_error() reads it through sanitize_key().
+		$token = strtolower( wp_generate_password( 20, false, false ) );
 
 		set_transient(
 			'pspgd_donation_error_' . $token,
@@ -857,8 +866,9 @@ final class PSPGD_Form {
 		return PSPGD_I18n::current_locale();
 	}
 
-	private static function normalize_amount( string $value ): float {
-		return round( (float) str_replace( ',', '.', $value ), 2 );
+	/** Rounded to what is shown for the currency, so the donor is charged what they saw. */
+	private static function normalize_amount( string $value, string $currency ): float {
+		return round( (float) str_replace( ',', '.', $value ), PSPGD_I18n::display_decimals( $currency ) );
 	}
 
 	private static function amount_presets(): array {
@@ -866,7 +876,56 @@ final class PSPGD_Form {
 	}
 
 	private static function recurring_enabled(): bool {
-		return '0' !== (string) get_option( 'pspgd_recurring_enabled', '1' ) && array() !== PSPGD_Settings::intervals();
+		return '0' !== (string) get_option( 'pspgd_recurring_enabled', '1' )
+			&& array() !== PSPGD_Settings::intervals()
+			&& ( PSPGD_PSPG::donations_test_mode() || PSPGD_PSPG::bank_supports_recurring( PSPGD_PSPG::bank_id() ) );
+	}
+
+	/**
+	 * The form a wallet wants posted from the donor's browser, or an empty
+	 * array for a bank that gives a plain address.
+	 *
+	 * @param array<string, mixed> $result
+	 * @return array{action?: string, fields?: array<string, string>}
+	 */
+	public static function extract_bank_form( array $result ): array {
+		$raw    = isset( $result['raw'] ) && is_array( $result['raw'] ) ? $result['raw'] : array();
+		$form   = isset( $raw['form'] ) && is_array( $raw['form'] ) ? $raw['form'] : array();
+		$action = isset( $form['action'] ) && is_string( $form['action'] ) ? $form['action'] : '';
+		if ( ! filter_var( $action, FILTER_VALIDATE_URL ) || empty( $form['fields'] ) || ! is_array( $form['fields'] ) ) {
+			return array();
+		}
+
+		return array(
+			'action' => $action,
+			'fields' => array_map( 'strval', array_filter( $form['fields'], 'is_scalar' ) ),
+		);
+	}
+
+	/**
+	 * A page that posts the donor on to the wallet, with a button for a
+	 * browser that does not run the script.
+	 *
+	 * @param array{action: string, fields: array<string, string>} $form
+	 */
+	private static function render_bank_form( array $form, string $language ): void {
+		nocache_headers();
+		header( 'Content-Type: text/html; charset=utf-8' );
+		?>
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title><?php echo esc_html( get_bloginfo( 'name' ) ); ?></title></head>
+<body>
+<form id="pspgd-bank-form" method="post" action="<?php echo esc_url( $form['action'] ); ?>">
+		<?php foreach ( $form['fields'] as $name => $value ) : ?>
+	<input type="hidden" name="<?php echo esc_attr( (string) $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
+		<?php endforeach; ?>
+	<button type="submit"><?php echo esc_html( self::translate( 'continue', 'Continue', $language ) ); ?></button>
+</form>
+		<?php wp_print_inline_script_tag( "document.getElementById( 'pspgd-bank-form' ).submit();" ); ?>
+</body>
+</html>
+		<?php
 	}
 
 	private static function extract_redirect_url( array $result ): string {

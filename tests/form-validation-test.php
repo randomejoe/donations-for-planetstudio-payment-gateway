@@ -129,6 +129,40 @@ run_tests(
 			assert_same( array( 'arca', 'one_time', 0, true, false ), array( $check['bank_id'], $check['donation_type'], $check['campaign_id'], $check['is_anonymous'], $check['test_mode'] ), 'Bank, frequency, campaign and flags.' );
 		},
 
+		'an amount is rounded to what the donor is shown' => static function (): void {
+			form_reset();
+
+			$check = PSPGD_Form::validate_submission( form_post( array( 'amount' => '750.50' ) ), 'en' );
+			assert_same( 751.0, $check['amount'], 'Dram are shown whole, so they are charged whole.' );
+		},
+
+		'recurring is offered only where the bank can take it' => static function (): void {
+			$offered = new ReflectionMethod( 'PSPGD_Form', 'recurring_enabled' );
+			if ( PHP_VERSION_ID < 80100 ) {
+				$offered->setAccessible( true );
+			}
+
+			form_reset();
+			assert_true( $offered->invoke( null ), 'ArCa saves cards.' );
+			update_option( 'pspgd_bank_id', 'idram' );
+			assert_false( $offered->invoke( null ), 'A wallet does not.' );
+			update_option( 'pspgd_test_mode', '1' );
+			assert_true( $offered->invoke( null ), 'Test mode simulates the card.' );
+		},
+
+		'a wallet is given the form it asks for' => static function (): void {
+			$result = array(
+				'ok'           => true,
+				'redirect_url' => 'https://wallet.example/pay',
+				'raw'          => array( 'form' => array( 'action' => 'https://wallet.example/pay', 'fields' => array( 'EDP_AMOUNT' => '500', 'EDP_BILL_NO' => 9 ) ) ),
+			);
+
+			assert_same( array( 'action' => 'https://wallet.example/pay', 'fields' => array( 'EDP_AMOUNT' => '500', 'EDP_BILL_NO' => '9' ) ), PSPGD_Form::extract_bank_form( $result ), 'Address and every field.' );
+			assert_same( array(), PSPGD_Form::extract_bank_form( array( 'ok' => true, 'redirect_url' => 'https://bank.example/pay' ) ), 'A bank with a plain address is redirected to.' );
+			$result['raw']['form']['action'] = 'javascript:alert(1)';
+			assert_same( array(), PSPGD_Form::extract_bank_form( $result ), 'Only a real address.' );
+		},
+
 		'an amount must be positive and in an offered currency' => static function (): void {
 			form_reset();
 
@@ -144,7 +178,7 @@ run_tests(
 			assert_same( 'error_min', form_outcome( form_post( array( 'amount' => '499' ) ) ), 'Below the minimum.' );
 			assert_same( 'ok', form_outcome( form_post( array( 'amount' => '500' ) ) ), 'The minimum itself is allowed.' );
 			assert_same( 'ok', form_outcome( form_post( array( 'amount' => '1000000' ) ) ), 'So is the maximum.' );
-			assert_same( 'error_max', form_outcome( form_post( array( 'amount' => '1000000.01' ) ) ), 'Above it is not.' );
+			assert_same( 'error_max', form_outcome( form_post( array( 'amount' => '1000001' ) ) ), 'Above it is not.' );
 
 			$check = PSPGD_Form::validate_submission( form_post( array( 'amount' => '100' ) ), 'en' );
 			assert_contains( '500', (string) $check['message'], 'The donor is told what the minimum is.' );
